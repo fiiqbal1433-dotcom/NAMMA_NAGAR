@@ -12,11 +12,11 @@
 - [x] Install VS Code extensions (`ms-python.python`, `ms-python.vscode-pylance`, `geequlim.godot-tools`) and `.vscode/` settings
 - [x] Establish ChatGPT-to-Blender-to-Godot procedural modelling & ZIP import pipelines
 - [x] Install official Tripo Studio MCP plugin (`Tripo-Developer/Tripo-Studio-MCP`) & configure `https://msapi.tripo3d.ai/mcp` in `mcp_config.json` (with backup)
-- [ ] Complete Tripo Studio MCP browser OAuth sign-in & non-billable tool discovery (requires user browser sign-in/consent)
+- [x] Complete Tripo Studio MCP browser OAuth sign-in & non-billable tool discovery (39 tools live; `tripo_list_model_assets` & `tripo_list_model_tasks` verified, 0 credits spent)
 - [x] Build & verify safeguarded ChatGPT ↔ GitHub ↔ Antigravity communication bridge (`AUTOMATION/github_bridge.py` + native Scheduled Automation created disabled by default)
 - [x] Verify OpenVINO `CPU` ONNX baseline inference & latency (`AUTOMATION/ai_inference_test.py`)
 - [~] Claude Code & Higgsfield — **Skipped for now**
 - [x] Update `CONNECTION_REPORT.md`, `STUDIO_READY_REPORT.md`, and report results on GitHub Issue #1
 
 ## Phase 3: Production (Gated)
-- [ ] Blocked pending Tripo OAuth verification, Intel Game for Good 2026 Ryzen-based development eligibility confirmation, and target Intel PC validation
+- [ ] Blocked pending Intel Game for Good 2026 Ryzen-based development eligibility confirmation and target Intel PC validation

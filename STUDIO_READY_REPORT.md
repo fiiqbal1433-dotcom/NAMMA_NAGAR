@@ -5,7 +5,7 @@
 - **Competition:** Intel Game for Good 2026
 - **Workspace:** `C:\NAMMA_NAGAR`
 - **Private Repository:** `https://github.com/fiiqbal1433-dotcom/NAMMA_NAGAR`
-- **Overall Status:** **PHASE 2 INTEGRATED — AWAITING TRIPO OAUTH SIGN-IN, ELIGIBILITY CONFIRMATION & INTEL PC VALIDATION**
+- **Overall Status:** **PHASE 2 COMPLETE — READY FOR PHASE 3 UPON ELIGIBILITY CONFIRMATION & INTEL PC VALIDATION**
 
 ---
 
@@ -14,8 +14,8 @@
 | Component | Role | Current State |
 | --- | --- | --- |
 | **ChatGPT** | Lead programmer, architect, creative designer, AI engineer | Connected via GitHub issues/PRs/commits + `IMPORTS/chatgpt/` + `ART/scripts/` |
-| **Antigravity** | Local execution & automation agent | Active; orchestrates Blender, Godot, OpenVINO, Git, and GitHub bridge |
-| **Tripo AI** | Complex 3D asset generation | Plugin + `https://msapi.tripo3d.ai/mcp` configured; awaiting user OAuth sign-in |
+| **Antigravity** | Local execution & automation agent | Active; orchestrates Tripo, Blender, Godot, OpenVINO, Git, and GitHub bridge |
+| **Tripo AI** | Complex 3D asset generation | **Connected & verified** via OAuth (`39` MCP tools live; `0` credits spent) |
 | **Blender (`4.5.10 LTS`)** | Procedural modelling & asset optimization | Verified headless `.blend`, PBR/UV texture, EEVEE Next render, and `.glb` export |
 | **Mixamo** | Character animations | Integrated via Blender FBX/GLB cleanup -> Godot `ASSETS/` |
 | **Godot (`4.7.2.stable`)** | Game engine | Verified headless import, `SceneTree` check, Vulkan `1.4.357`, Windows `.exe` export |
@@ -36,8 +36,7 @@
 
 ---
 
-## 3. Remaining Nondelegable Steps Before Phase 3 Production
+## 3. Remaining Steps Before Phase 3 Production
 
-1. **Authorize Tripo MCP OAuth** in Antigravity (**Customizations → Installed → MCP Servers → `tripo` → Authenticate**), then let Antigravity verify non-billable Tripo tool discovery.
-2. **Optionally enable** the **`NAMMA NAGAR GitHub Bridge`** scheduled automation in the **Automations** dashboard (`sidecar://dashboard`).
-3. **Confirm Intel Game for Good 2026 eligibility** for Ryzen-based development and validate final runtime builds on an **actual Intel-powered Windows PC** ([DOCUMENTATION/INTEL_WINDOWS_DEPLOYMENT.md](DOCUMENTATION/INTEL_WINDOWS_DEPLOYMENT.md)).
+1. **Optionally enable** the **`NAMMA NAGAR GitHub Bridge`** scheduled automation in the **Automations** dashboard (`sidecar://dashboard`) for unattended 15-minute GitHub polling.
+2. **Confirm Intel Game for Good 2026 eligibility** for Ryzen-based development and validate final runtime builds on an **actual Intel-powered Windows PC** ([DOCUMENTATION/INTEL_WINDOWS_DEPLOYMENT.md](DOCUMENTATION/INTEL_WINDOWS_DEPLOYMENT.md)).

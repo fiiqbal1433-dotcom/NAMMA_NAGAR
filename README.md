@@ -4,7 +4,7 @@
 - **Competition:** Intel Game for Good 2026
 - **Workspace:** `C:\NAMMA_NAGAR`
 - **Repository:** Private GitHub (`fiiqbal1433-dotcom/NAMMA_NAGAR`)
-- **Status:** Phase 2 Integrated (awaiting Tripo OAuth consent, automation enablement choice, Ryzen eligibility confirmation, and target Intel PC validation before full game production)
+- **Status:** Phase 2 Connected & Verified (awaiting optional automation enablement, Ryzen eligibility confirmation, and target Intel PC validation before full game production)
 
 ## Official Technology Stack
 
@@ -12,7 +12,7 @@
 | --- | --- |
 | **ChatGPT** | Lead programmer, architect, creative designer, and AI engineer |
 | **Antigravity** | Local execution and automation agent |
-| **Tripo AI** | Complex 3D asset generation (official MCP plugin installed; awaiting browser OAuth sign-in) |
+| **Tripo AI** | Complex 3D asset generation (**connected & verified** via OAuth; `39` MCP tools live) |
 | **Blender (`4.5.10 LTS`)** | Procedural modelling and asset optimization (GLB export & verification) |
 | **Mixamo** | Character animations (imported via Blender into Godot FBX/GLB pipeline) |
 | **Godot (`4.7.2.stable`)** | Playable 3D game engine and Windows executable target |
