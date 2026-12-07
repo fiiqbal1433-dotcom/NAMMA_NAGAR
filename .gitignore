@@ -36,6 +36,8 @@ AUTOMATION/locks/*
 !AUTOMATION/locks/.gitkeep
 TESTS/tmp/*
 !TESTS/tmp/.gitkeep
+IMPORTS/chatgpt/staging/*
+!IMPORTS/chatgpt/staging/.gitkeep
 *.log
 *.tmp
 *.bak

@@ -7,9 +7,33 @@ import openvino as ov
 
 def test_workspace_structure_exists():
     root = Path(r"C:\NAMMA_NAGAR")
-    for folder in ["GAME", "AI", "ART", "ASSETS", "DOCUMENTATION", "AUTOMATION", "TESTS", "BUILDS"]:
+    for folder in [
+        "GAME",
+        "AI",
+        "ART",
+        "ART/scripts",
+        "ART/meshy_raw",
+        "ART/meshy_processed",
+        "ASSETS",
+        "DOCUMENTATION",
+        "AUTOMATION",
+        "IMPORTS/chatgpt/inbox",
+        "IMPORTS/chatgpt/staging",
+        "TESTS",
+        "BUILDS",
+    ]:
         assert (root / folder).is_dir(), f"Missing folder: {folder}"
-    for doc in ["README.md", "AGENTS.md", "CLAUDE.md", "TASKS.md", "SETUP_REPORT.md", ".gitignore"]:
+    for doc in [
+        "README.md",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "TASKS.md",
+        "SETUP_REPORT.md",
+        "INTEGRATION_REPORT.md",
+        "CONNECTION_REPORT.md",
+        "STUDIO_READY_REPORT.md",
+        ".gitignore",
+    ]:
         assert (root / doc).is_file(), f"Missing doc: {doc}"
 
 
