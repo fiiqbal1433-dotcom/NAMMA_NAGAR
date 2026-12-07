@@ -268,34 +268,16 @@
 				</port>
 			</output>
 		</layer>
-		<layer id="18" name="intercepts2_compressed" type="Const" version="opset1">
-			<data element_type="f16" shape="1, 1" offset="2752" size="2" />
+		<layer id="18" name="intercepts2" type="Const" version="opset1">
+			<data element_type="f32" shape="1, 1" offset="2752" size="4" />
 			<output>
-				<port id="0" precision="FP16" names="intercepts2">
+				<port id="0" precision="FP32" names="intercepts2">
 					<dim>1</dim>
 					<dim>1</dim>
 				</port>
 			</output>
 		</layer>
-		<layer id="19" name="intercepts2" type="Convert" version="opset1">
-			<data destination_type="f32" />
-			<rt_info>
-				<attribute name="decompression" version="0" />
-			</rt_info>
-			<input>
-				<port id="0" precision="FP16">
-					<dim>1</dim>
-					<dim>1</dim>
-				</port>
-			</input>
-			<output>
-				<port id="1" precision="FP32">
-					<dim>1</dim>
-					<dim>1</dim>
-				</port>
-			</output>
-		</layer>
-		<layer id="20" name="variable" type="Add" version="opset1">
+		<layer id="19" name="variable" type="Add" version="opset1">
 			<data auto_broadcast="numpy" />
 			<input>
 				<port id="0" precision="FP32">
@@ -314,7 +296,7 @@
 				</port>
 			</output>
 		</layer>
-		<layer id="21" name="variable/sink_port_0" type="Result" version="opset1" output_names="variable">
+		<layer id="20" name="variable/sink_port_0" type="Result" version="opset1" output_names="variable">
 			<input>
 				<port id="0" precision="FP32">
 					<dim>-1</dim>
@@ -341,10 +323,9 @@
 		<edge from-layer="14" from-port="1" to-layer="17" to-port="0" />
 		<edge from-layer="15" from-port="0" to-layer="16" to-port="0" />
 		<edge from-layer="16" from-port="1" to-layer="17" to-port="1" />
-		<edge from-layer="17" from-port="2" to-layer="20" to-port="0" />
-		<edge from-layer="18" from-port="0" to-layer="19" to-port="0" />
-		<edge from-layer="19" from-port="1" to-layer="20" to-port="1" />
-		<edge from-layer="20" from-port="2" to-layer="21" to-port="0" />
+		<edge from-layer="17" from-port="2" to-layer="19" to-port="0" />
+		<edge from-layer="18" from-port="0" to-layer="19" to-port="1" />
+		<edge from-layer="19" from-port="2" to-layer="20" to-port="0" />
 	</edges>
 	<rt_info>
 		<info name="OpenVINO Runtime" value="2026.5.0-23836-f36b4c17f38-releases/2026/5" />

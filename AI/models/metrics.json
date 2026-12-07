@@ -1,7 +1,7 @@
 {
   "samples": 50000,
-  "test_mae": 0.0249,
-  "high_risk_accuracy": 0.9816,
+  "test_mae": 0.0234,
+  "high_risk_accuracy": 0.9875,
   "onnx": "flood_risk.onnx",
   "ir": "flood_risk.xml",
   "features": [

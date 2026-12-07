@@ -29,6 +29,7 @@ FEATURES = [
     "barrier",         # 0 or 1 (sandbags on this tile)
 ]
 N_FEATURES = len(FEATURES)
+RISK_OFFSET = 0.45
 
 
 def sample_features(n: int, rng: np.random.Generator) -> np.ndarray:
@@ -56,7 +57,9 @@ def ground_truth_risk(x: np.ndarray) -> np.ndarray:
     low_ground = 0.35 * (-elev)                             # water pools in low spots
 
     excess = runoff + 0.6 * inflow_eff + lake_push + low_ground - 0.75 * effective_drain
-    return 1.0 / (1.0 + np.exp(-6.0 * (excess - 0.15)))
+    # Offset 0.45 calibrated for gameplay (2026-12-07): a 45 mm/hr day floods ~15% of an
+    # untouched ward, a 110 mm/hr cloudburst ~85%. GAME/scripts/ward.gd fallback_risk must match.
+    return 1.0 / (1.0 + np.exp(-6.0 * (excess - RISK_OFFSET)))
 
 
 def make_dataset(n: int, seed: int = 42) -> tuple[np.ndarray, np.ndarray]:

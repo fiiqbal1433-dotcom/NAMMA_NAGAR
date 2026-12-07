@@ -17,6 +17,8 @@ var ward
 var _heat: MultiMeshInstance3D
 var _bmm: MultiMeshInstance3D
 var _building_colors := PackedColorArray()
+var _water: MultiMeshInstance3D
+var _route_root: Node3D
 var _actions_root: Node3D
 var _cursor: MeshInstance3D
 var _gradient := Gradient.new()
@@ -85,8 +87,22 @@ func build(w) -> void:
 		_heat.multimesh.set_instance_color(i, Color(0, 0, 0, 0))
 	_heat.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
+	_water = _multimesh(_box(Vector3.ONE), Ward.N, false)
+	var wm := StandardMaterial3D.new()
+	wm.albedo_color = Color(0.22, 0.47, 0.72, 0.78)
+	wm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	wm.roughness = 0.08
+	wm.metallic = 0.3
+	_water.material_override = wm
+	_water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	set_water(PackedFloat32Array())
+
 	_actions_root = Node3D.new()
 	add_child(_actions_root)
+	_route_root = Node3D.new()
+	add_child(_route_root)
+	_marker(Ward.KAVYA_HOME, "Kavya's home", Color("ffd166"))
+	_marker(Ward.SCHOOL, "School", Color("4cc9f0"))
 
 	var cursor_mesh := PlaneMesh.new()
 	cursor_mesh.size = Vector2(1, 1)
@@ -123,6 +139,57 @@ func show_cursor(x: int, z: int, radius: int) -> void:
 	_cursor.visible = true
 	_cursor.scale = Vector3(s, 1, s)
 	_cursor.position = Vector3(x + 0.5, tile_top(i) + 0.06, z + 0.5)
+
+
+## depth per tile (empty array = no water). Lake tiles carry their own base level.
+func set_water(depth: PackedFloat32Array) -> void:
+	for i in Ward.N:
+		var d: float = depth[i] if depth.size() == Ward.N else 0.0
+		if d < 0.015:
+			_water.multimesh.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ZERO), Vector3.ZERO))
+			continue
+		var gy := ground_y(i)
+		_water.multimesh.set_instance_transform(i, Transform3D(Basis().scaled(Vector3(1.0, d, 1.0)),
+			Vector3(i % Ward.SIZE + 0.5, gy + d / 2.0, i / Ward.SIZE + 0.5)))
+		_water.multimesh.set_instance_color(i, Color.WHITE)
+
+
+func show_route(path: Array, ok: bool) -> void:
+	for c in _route_root.get_children():
+		c.queue_free()
+	var mat := _material(true, Color("4cc9f0") if ok else Color("ff5d73"))
+	var dot := SphereMesh.new()
+	dot.radius = 0.13
+	dot.height = 0.26
+	for p in path:
+		var m := MeshInstance3D.new()
+		m.mesh = dot
+		m.material_override = mat
+		m.position = Vector3(p.x + 0.5, ground_y(ward.idx(p.x, p.y)) + 0.22, p.y + 0.5)
+		_route_root.add_child(m)
+
+
+func _marker(tile: Vector2i, text: String, color: Color) -> void:
+	var i: int = ward.idx(tile.x, tile.y)
+	var pole := MeshInstance3D.new()
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = 0.12
+	cyl.bottom_radius = 0.12
+	cyl.height = 1.4
+	pole.mesh = cyl
+	pole.material_override = _material(false, color)
+	pole.position = Vector3(tile.x + 0.5, ground_y(i) + 0.7, tile.y + 0.5)
+	add_child(pole)
+	var label := Label3D.new()
+	label.text = text
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.font_size = 64
+	label.pixel_size = 0.01
+	label.outline_size = 12
+	label.modulate = color
+	label.no_depth_test = true
+	label.position = pole.position + Vector3(0, 1.1, 0)
+	add_child(label)
 
 
 func refresh_actions() -> void:

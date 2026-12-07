@@ -9,6 +9,8 @@ enum Kind { ROAD, BUILDING, PARK, LAKE, MARKET }
 const LAKE_CENTER := Vector2(5, 26)
 const LAKE_RADIUS := 5.0
 const MARKET_CENTER := Vector2(21, 9)
+const KAVYA_HOME := Vector2i(30, 24)   # both on roads; her route crosses the low ground by the lake
+const SCHOOL := Vector2i(6, 18)
 
 ## cost in lakh rupees; radius in tiles (square); days = -1 means permanent.
 const ACTIONS := {
@@ -29,8 +31,10 @@ var lake_dist := PackedFloat32Array()   # 0..1, 0 = lake edge
 var inflow := PackedFloat32Array()      # 0..1
 var height := PackedFloat32Array()      # building height (visual only)
 var rain := 60.0                        # mm/hr for the current day
-var budget := 20.0                      # lakh rupees
-var actions: Array[Dictionary] = []     # {id, x, z, days_left}
+var budget := 0.0                       # lakh rupees (each day's allowance is added in begin_day)
+var spent_today := 0.0
+var day := 0                            # index into Days.DAYS
+var actions: Array[Dictionary] = []     # {id, x, z, days_left, day}
 
 
 func _init(seed_value := 7) -> void:
@@ -84,20 +88,20 @@ func generate(seed_value: int) -> void:
 					paved[i] = 0.0; drain[i] = 1.0; waste[i] = 0.0; height[i] = 0.0
 				Kind.ROAD:
 					paved[i] = 0.95
-					drain[i] = rng.randf_range(0.35, 0.75)
-					waste[i] = clampf(rng.randf_range(0.2, 0.6) + 0.3 * near_market, 0.0, 1.0)
+					drain[i] = rng.randf_range(0.55, 0.9)
+					waste[i] = clampf(rng.randf_range(0.1, 0.3) + 0.3 * near_market, 0.0, 1.0)
 					height[i] = 0.0
 				Kind.MARKET:
 					paved[i] = 0.95
-					drain[i] = rng.randf_range(0.3, 0.5)
-					waste[i] = rng.randf_range(0.6, 0.9)
+					drain[i] = rng.randf_range(0.4, 0.6)
+					waste[i] = rng.randf_range(0.5, 0.8)
 					height[i] = rng.randf_range(0.25, 0.4)
 				Kind.PARK:
 					paved[i] = 0.15; drain[i] = 0.5; waste[i] = 0.05; height[i] = 0.0
 				_:
 					paved[i] = rng.randf_range(0.8, 0.95)
-					drain[i] = rng.randf_range(0.3, 0.6)
-					waste[i] = clampf(rng.randf_range(0.15, 0.4) + 0.2 * near_market, 0.0, 1.0)
+					drain[i] = rng.randf_range(0.55, 0.85)
+					waste[i] = clampf(rng.randf_range(0.1, 0.25) + 0.2 * near_market, 0.0, 1.0)
 					# Mostly 1-3 storey; a few taller apartment blocks.
 					height[i] = rng.randf_range(0.9, 1.8) if rng.randf() < 0.12 else rng.randf_range(0.3, 0.9)
 
@@ -152,8 +156,46 @@ func fallback_risk() -> PackedFloat32Array:
 		var inflow_eff: float = inflow[i] * (1.0 - 0.75 * e.barrier[i])
 		var excess: float = runoff + 0.6 * inflow_eff + 0.5 * (1.0 - lake_dist[i]) * r \
 			+ 0.35 * -elevation[i] - 0.75 * eff_drain
-		out[i] = 1.0 / (1.0 + exp(-6.0 * (excess - 0.15)))
+		out[i] = 1.0 / (1.0 + exp(-6.0 * (excess - 0.45)))  # must match AI/flood_model.py RISK_OFFSET
 	return out
+
+
+## "Reality" for the storm: the training rule plus spatially smooth noise the AI never saw.
+## amp is per-day (Day 6 is deliberately far from the training data).
+func truth_risk(seed_value: int, amp: float) -> PackedFloat32Array:
+	var out := fallback_risk()
+	var noise := FastNoiseLite.new()
+	noise.seed = seed_value
+	noise.frequency = 0.15
+	for i in N:
+		out[i] = clampf(out[i] + noise.get_noise_2d(i % SIZE, i / SIZE) * amp * 2.0, 0.0, 1.0)
+	return out
+
+
+func begin_day(d: Dictionary, index: int) -> void:
+	day = index
+	rain = d.rain
+	spent_today = 0.0
+	if d.get("budget_cut", false):
+		budget *= 0.5
+	budget += d.budget
+	if d.get("lake_overflow", false):
+		for i in N:
+			inflow[i] = clampf(inflow[i] + 0.35 * pow(1.0 - lake_dist[i], 2.0), 0.0, 1.0)
+
+
+## Overnight: temporary actions wear off, the market's waste builds up again.
+func end_day() -> void:
+	for k in range(actions.size() - 1, -1, -1):
+		var a: Dictionary = actions[k]
+		if a.days_left > 0:
+			a.days_left -= 1
+			if a.days_left == 0:
+				actions.remove_at(k)
+	for i in N:
+		if kind[i] == Kind.MARKET or kind[i] == Kind.ROAD:
+			var near_market := clampf(1.0 - Vector2(i % SIZE, i / SIZE).distance_to(MARKET_CENTER) / 10.0, 0.0, 1.0)
+			waste[i] = minf(1.0, waste[i] + 0.03 + 0.07 * near_market)
 
 
 ## Returns "" on success, otherwise a reason the player can read.
@@ -169,16 +211,18 @@ func place(action_id: String, x: int, z: int) -> String:
 	if cost > budget + 0.001:
 		return "Not enough budget (needs Rs %.1fL)" % cost
 	budget -= cost
-	actions.append({"id": action_id, "x": x, "z": z, "days_left": ACTIONS[action_id].days})
+	spent_today += cost
+	actions.append({"id": action_id, "x": x, "z": z, "days_left": ACTIONS[action_id].days, "day": day})
 	return ""
 
 
-## Removes the action on a tile and refunds it (planning phase only). Returns true if removed.
+## Removes today's action on a tile and refunds it. Earlier days' work is already built.
 func remove_at(x: int, z: int) -> bool:
 	for k in actions.size():
 		var a: Dictionary = actions[k]
-		if a.x == x and a.z == z:
+		if a.x == x and a.z == z and a.day == day:
 			budget += ACTIONS[a.id].cost
+			spent_today -= ACTIONS[a.id].cost
 			actions.remove_at(k)
 			return true
 	return false

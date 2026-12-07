@@ -5,8 +5,17 @@ const Ward = preload("res://scripts/ward.gd")
 
 signal tool_selected(id: String)
 signal device_requested(device: String)
+signal storm_requested
+signal center_confirmed  # briefing "Start planning", report "Next day", ending "Play again"
 
 var _status: Label
+var _toolbar: HBoxContainer
+var _storm_btn: Button
+var _progress: ProgressBar
+var _center: PanelContainer
+var _center_title: Label
+var _center_body: RichTextLabel
+var _center_btn: Button
 var _ai: Label
 var _hover: Label
 var _toast: Label
@@ -43,9 +52,10 @@ func _ready() -> void:
 	# Action toolbar (bottom-centre).
 	var bar := HBoxContainer.new()
 	bar.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	bar.position = Vector2(-416, -86)
+	bar.position = Vector2(-500, -86)
 	bar.add_theme_constant_override("separation", 8)
 	root.add_child(bar)
+	_toolbar = bar
 	var group := ButtonGroup.new()
 	group.allow_unpress = true
 	for id in Ward.ACTION_ORDER:
@@ -59,6 +69,43 @@ func _ready() -> void:
 		b.toggled.connect(func(on): tool_selected.emit(id if on else ""))
 		bar.add_child(b)
 		_tool_buttons[id] = b
+
+	_storm_btn = Button.new()
+	_storm_btn.text = "START STORM\n(Space)"
+	_storm_btn.custom_minimum_size = Vector2(160, 52)
+	_storm_btn.add_theme_color_override("font_color", Color("ffd166"))
+	_storm_btn.pressed.connect(func(): storm_requested.emit())
+	bar.add_child(_storm_btn)
+
+	_progress = ProgressBar.new()
+	_progress.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_progress.position = Vector2(-250, 70)
+	_progress.custom_minimum_size = Vector2(500, 26)
+	_progress.show_percentage = false
+	_progress.visible = false
+	root.add_child(_progress)
+
+	# Centre card: briefings, daily report, ending.
+	_center = _panel(root, Control.PRESET_CENTER, Vector2(-320, -230))
+	_center.custom_minimum_size = Vector2(640, 0)
+	var cv := VBoxContainer.new()
+	cv.add_theme_constant_override("separation", 12)
+	_center.add_child(cv)
+	_center_title = Label.new()
+	_center_title.add_theme_font_size_override("font_size", 28)
+	cv.add_child(_center_title)
+	_center_body = RichTextLabel.new()
+	_center_body.bbcode_enabled = true
+	_center_body.fit_content = true
+	_center_body.custom_minimum_size = Vector2(610, 0)
+	_center_body.add_theme_font_size_override("normal_font_size", 18)
+	_center_body.add_theme_font_size_override("bold_font_size", 18)
+	cv.add_child(_center_body)
+	_center_btn = Button.new()
+	_center_btn.custom_minimum_size = Vector2(0, 46)
+	_center_btn.pressed.connect(func(): center_confirmed.emit())
+	cv.add_child(_center_btn)
+	_center.visible = false
 
 	var hint := Label.new()
 	hint.text = "LMB place · RMB remove · [ ] rain · H heatmap · WASD pan · Q/E rotate · wheel zoom"
@@ -99,6 +146,31 @@ func set_devices(info: Dictionary) -> void:
 		_devices.add_item(str(d))
 		if str(d) == str(info.get("device", "")):
 			_devices.select(_devices.item_count - 1)
+
+
+func show_center(title: String, bbcode: String, button: String) -> void:
+	_center_title.text = title
+	_center_body.text = bbcode
+	_center_btn.text = button
+	_center.visible = true
+	_center_btn.grab_focus()
+
+
+func hide_center() -> void:
+	_center.visible = false
+
+
+## Toolbar + storm button only during planning; progress bar only during the storm.
+func set_phase(planning: bool, storm: bool) -> void:
+	_toolbar.visible = planning
+	_progress.visible = storm
+	if not planning:
+		for b in _tool_buttons.values():
+			b.button_pressed = false
+
+
+func set_storm_progress(f: float) -> void:
+	_progress.value = f * 100.0
 
 
 func set_hover(text: String) -> void:
