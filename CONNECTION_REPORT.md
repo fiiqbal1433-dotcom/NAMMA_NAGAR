@@ -20,7 +20,8 @@
 | **OpenVINO (`2026.5.0`)** | **CONNECTED (CPU Baseline)** | `CPU` (`AMD Ryzen 7 7445HS`) ONNX Runtime | `test_nav_mlp.onnx` (`1,895` bytes, opset 17): `mean 0.0344–0.0621 ms` across 50–200 runs (`exit 0`). Multi-GPU OpenCL teardown crash isolated & avoided | Intel PC hardware validation **pending** |
 | **ChatGPT Collaboration** | **CONNECTED (File/ZIP Workflow)** | `IMPORTS/chatgpt/` + `AUTOMATION/import_chatgpt_package.ps1` + `AUTOMATION/run_chatgpt_blender_script.ps1` | Clean ZIP staging + `pytest` passed (`exit 0`); `.env` secret entry blocked; Blender script pipeline verified (`exit 0`) | Subscription never used as API key |
 | **Meshy MCP / Pipeline** | **READY (Optional Fallback)** | Official endpoint `https://mcp.meshy.ai/mcp` (`STATUS: 200` on OAuth metadata); `AUTOMATION/meshy_ingest_and_prepare.py` | Endpoint reachability verified; Meshy-to-Blender-to-Godot GLB pipeline verified (`MESHY_PIPELINE_TEST_EXIT: 0`) | Account auth & paid credits **skipped** unless approved later |
-| **VS Code / GitHub Desktop / OBS** | **INSTALLED** | VS Code `1.149.0`, GitHub Desktop `3.7.2`, OBS Studio `33.0.1` | Binaries verified on disk / `PATH` | Optional interactive sign-in |
+| **VS Code (`1.149.0`)** | **CONNECTED** | `ms-python.python@2026.10.0`, `ms-python.vscode-pylance@2026.4.1`, `geequlim.godot-tools@2.7.1` | Extensions installed; `.vscode/settings.json` & `.vscode/extensions.json` configured for `.venv` & Godot `4.7.2`; `code C:\NAMMA_NAGAR` opened (`exit 0`) | Signed in with GitHub (`fiiqbal1433-dotcom`) |
+| **GitHub Desktop / OBS** | **INSTALLED** | GitHub Desktop `3.7.2`, OBS Studio `33.0.1` | Binaries verified on disk | Optional interactive GUI sign-in |
 | **Claude Code** | **SKIPPED** | `claude 2.1.334` installed locally | Auth unavailable on `claude.ai` Free plan | Deferred |
 | **Higgsfield** | **SKIPPED** | Not installed | Skipped by user directive | Deferred |
 
