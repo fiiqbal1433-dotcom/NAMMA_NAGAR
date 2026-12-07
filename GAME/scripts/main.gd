@@ -10,6 +10,7 @@ const FloodAI = preload("res://scripts/flood_ai.gd")
 const Hud = preload("res://scripts/hud.gd")
 const Storm = preload("res://scripts/storm.gd")
 const Days = preload("res://scripts/days.gd")
+const Citizens = preload("res://scripts/citizens.gd")
 
 enum Phase { BRIEFING, PLANNING, STORM, REPORT, ENDING }
 
@@ -22,6 +23,7 @@ var rig: CameraRig
 var ai: FloodAI
 var hud: Hud
 var storm: Storm
+var citizens: Citizens
 var phase := Phase.BRIEFING
 var day_index := 0
 var scores: Array[float] = []
@@ -60,6 +62,10 @@ func _ready() -> void:
 	storm.progress.connect(_on_storm_progress)
 	storm.finished.connect(_on_storm_finished)
 
+	citizens = Citizens.new()
+	add_child(citizens)
+	citizens.setup(ward, view)
+
 	hud = Hud.new()
 	add_child(hud)
 	hud.tool_selected.connect(_on_tool_selected)
@@ -90,6 +96,7 @@ func _begin_day(index: int) -> void:
 		d.who, d.line, d.goal, int(d.rain), ward.budget], "Start planning")
 	view.set_water(PackedFloat32Array())
 	view.show_route(storm.route(false), true)
+	citizens.reset_day()
 	_refresh()
 	if _shot_dir != "":
 		_on_center_confirmed()
@@ -119,10 +126,19 @@ func _start_storm() -> void:
 	view.show_route([], true)
 	_weather(true)
 	storm.start(ward, view, risk, _day())  # the AI's forecast is frozen for scoring
+	# Kavya's walk uses the same peak-flood route the report scores; if none, she walks until the water stops her.
+	var path := storm.route(true)
+	if path.is_empty():
+		for p in storm.route(false):
+			if storm.peak[ward.idx(p.x, p.y)] > Storm.FLOODED:
+				break
+			path.append(p)
+	citizens.start_kavya(path)
 
 
 func _on_storm_progress(f: float) -> void:
 	hud.set_storm_progress(f)
+	citizens.set_flood(storm.depth, Storm.FLOODED)
 	if f > 0.62 and _shot_stage == 2:
 		_shot_stage = 3
 		_shot("storm.png")
@@ -137,9 +153,11 @@ func _on_storm_finished(r: Dictionary) -> void:
 	var last := day_index + 1 >= Days.DAYS.size()
 	hud.show_center("%s: Report" % _day().title, (
 		"[b]Kavya:[/b] %s\n[b]Homes and shops flooded:[/b] %d\n[b]Roads under water:[/b] %d  (Raju loses ~%.1f hours of work)\n"
+		+ "[b]Citizens stranded by water:[/b] %d of %d\n"
 		+ "[b]Spent today:[/b] Rs %.1f lakh · [b]Left:[/b] Rs %.1f lakh\n\n"
 		+ "[b]AI forecast matched reality on:[/b] %s\n[b]Day score:[/b] %d / 100") % [
-		r.kavya, r.homes, r.roads, r.raju_hours, r.spent, ward.budget, agreement, roundi(r.score)],
+		r.kavya, r.homes, r.roads, r.raju_hours, citizens.stranded_count(), Citizens.WALKERS,
+		r.spent, ward.budget, agreement, roundi(r.score)],
 		"See the ending" if last else "Next day")
 	if _shot_stage == 3:
 		_shot_stage = 4
@@ -179,6 +197,7 @@ func _on_risk(r: PackedFloat32Array, ms: float, source: String) -> void:
 	if phase == Phase.STORM:
 		return  # forecast is frozen once the storm starts
 	risk = r
+	citizens.set_risk(r)
 	_last_ms = ms
 	_last_source = source + (" · confidence LOW" if _day().get("low_confidence", false) else "")
 	view.set_heat(risk)

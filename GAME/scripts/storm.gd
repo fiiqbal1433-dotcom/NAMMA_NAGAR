@@ -18,7 +18,7 @@ var view
 var running := false
 var peak := PackedFloat32Array()
 var _forecast := PackedFloat32Array()
-var _depth := PackedFloat32Array()
+var depth := PackedFloat32Array()
 var _t := 0.0
 
 
@@ -28,7 +28,7 @@ func start(w, v, forecast: PackedFloat32Array, day: Dictionary) -> void:
 	_forecast = forecast
 	var truth: PackedFloat32Array = ward.truth_risk(1000 + ward.day, day.noise)
 	peak = _spread(truth)
-	_depth.resize(Ward.N)
+	depth.resize(Ward.N)
 	_t = 0.0
 	running = true
 
@@ -40,8 +40,8 @@ func _process(delta: float) -> void:
 	var f := minf(_t / DURATION, 1.0)
 	var k := _intensity(f)
 	for i in Ward.N:
-		_depth[i] = (LAKE_BASE + peak[i] * k) if ward.kind[i] == Ward.Kind.LAKE else peak[i] * k
-	view.set_water(_depth)
+		depth[i] = (LAKE_BASE + peak[i] * k) if ward.kind[i] == Ward.Kind.LAKE else peak[i] * k
+	view.set_water(depth)
 	progress.emit(f)
 	if f >= 1.0:
 		running = false
