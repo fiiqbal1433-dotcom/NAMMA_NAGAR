@@ -27,6 +27,7 @@ var _rng := RandomNumberGenerator.new()
 var _depth := PackedFloat32Array()
 var _threshold := 1.0
 var _repath_t := 0.0
+var _peak_stranded := 0   # worst moment of the storm (by the report, the water has drained)
 
 
 func setup(w, v) -> void:
@@ -78,6 +79,7 @@ func _agent(tile: Vector2i, speed: float, kind: String, color: Color) -> Diction
 ## Morning: water gone, everyone free to move, Kavya back home.
 func reset_day() -> void:
 	_depth = PackedFloat32Array()
+	_peak_stranded = 0
 	for t in _roads:
 		astar.set_point_solid(t, false)
 	for a in agents + [raju]:
@@ -112,7 +114,12 @@ func start_kavya(path: Array) -> void:
 		kavya.path.remove_at(0)
 
 
+## Most citizens stranded at once during today's storm.
 func stranded_count() -> int:
+	return _peak_stranded
+
+
+func _stranded_now() -> int:
 	var n := 0
 	for a in agents:
 		if a.stranded:
@@ -133,6 +140,8 @@ func _process(delta: float) -> void:
 		_step(a, delta)
 		_mm.multimesh.set_instance_transform(k, Transform3D(Basis(), a.pos + Vector3(0, 0.25, 0)))
 		_mm.multimesh.set_instance_color(k, Color("ff4d4d") if a.stranded else a.color)
+	if _depth.size() == Ward.N:
+		_peak_stranded = maxi(_peak_stranded, _stranded_now())
 	_step(raju, delta)
 	_place(_raju_node, raju, 0.0)
 	_step(kavya, delta)

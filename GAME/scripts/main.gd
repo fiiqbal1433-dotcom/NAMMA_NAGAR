@@ -1,7 +1,9 @@
 extends Node3D
 ## Game loop: BRIEFING -> PLANNING (live AI heatmap) -> STORM -> REPORT -> next day ... -> ENDING.
-## Dev flag:  godot --path GAME -- --shot-dir=C:/some/dir
-##   auto-plays Day 1 and saves planning.png, storm.png, report.png, then quits.
+## Dev flags:
+##   godot --path GAME -- --shot-dir=C:/some/dir   auto-plays Day 1, saves planning/storm/report.png, quits
+##   godot --headless --path GAME -- --sim=none|greedy   plays all 7 days at 8x speed, prints one JSON line
+##     per day plus the ending, quits. "greedy" spends the budget on the AI's highest-risk tiles.
 
 const Ward = preload("res://scripts/ward.gd")
 const WardView = preload("res://scripts/ward_view.gd")
@@ -38,12 +40,17 @@ var _last_source := ""
 var _last_ms := 0.0
 var _shot_dir := ""
 var _shot_stage := 0
+var _sim := ""
+var _sim_planned := false
 
 
 func _ready() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--shot-dir="):
 			_shot_dir = arg.get_slice("=", 1)
+		elif arg.begins_with("--sim="):
+			_sim = arg.get_slice("=", 1)
+			Engine.time_scale = 8.0
 
 	_build_environment()
 	ward = Ward.new(7)
@@ -97,8 +104,9 @@ func _begin_day(index: int) -> void:
 	view.set_water(PackedFloat32Array())
 	view.show_route(storm.route(false), true)
 	citizens.reset_day()
+	_sim_planned = false
 	_refresh()
-	if _shot_dir != "":
+	if _shot_dir != "" or _sim != "":
 		_on_center_confirmed()
 
 
@@ -159,6 +167,12 @@ func _on_storm_finished(r: Dictionary) -> void:
 		r.kavya, r.homes, r.roads, r.raju_hours, citizens.stranded_count(), Citizens.WALKERS,
 		r.spent, ward.budget, agreement, roundi(r.score)],
 		"See the ending" if last else "Next day")
+	if _sim != "":
+		print(JSON.stringify({"sim": _sim, "day": day_index + 1, "score": roundi(r.score), "homes": r.homes,
+			"roads": r.roads, "kavya": r.kavya, "stranded": citizens.stranded_count(),
+			"spent": r.spent, "budget_left": snappedf(ward.budget, 0.1), "agreement": roundi(r.agreement),
+			"actions": ward.actions.size()}))
+		_on_center_confirmed.call_deferred()
 	if _shot_stage == 3:
 		_shot_stage = 4
 		await get_tree().create_timer(0.4).timeout
@@ -174,6 +188,9 @@ func _show_ending() -> void:
 	var e := Days.ending_for(total)
 	_set_phase(Phase.ENDING)
 	hud.show_center(e.title, "%s\n\n[b]Average score:[/b] %d / 100 over %d monsoon days." % [e.text, roundi(total), scores.size()], "Play again")
+	if _sim != "":
+		print(JSON.stringify({"sim": _sim, "ending": e.title, "average": roundi(total)}))
+		get_tree().quit()
 
 
 func _set_phase(p: int) -> void:
@@ -203,11 +220,48 @@ func _on_risk(r: PackedFloat32Array, ms: float, source: String) -> void:
 	view.set_heat(risk)
 	hud.set_ai(_last_source, ms, ai.info)
 	_update_hover()
+	if _sim != "" and phase == Phase.PLANNING and source.begins_with("OpenVINO"):
+		if not _sim_planned:
+			_sim_planned = true
+			if _sim == "greedy":
+				_sim_plan(r)
+				_refresh()  # storm starts on the re-scored forecast
+				return
+		_start_storm()
+		return
 	if _shot_dir != "" and _shot_stage == 0 and source.begins_with("OpenVINO") and phase == Phase.PLANNING:
 		_shot_stage = 1
 		await _shot("planning.png")
 		_shot_stage = 2
 		_start_storm()
+
+
+## Sim strategy: spend on "savable" tiles (AI risk nearest 0.6, not the hopeless lake edge),
+## spaced apart; long-term fixes while money allows.
+func _sim_plan(r: PackedFloat32Array) -> void:
+	var order: Array = range(Ward.N).filter(func(i): return ward.kind[i] != Ward.Kind.LAKE and r[i] > 0.4)
+	order.sort_custom(func(a, b): return absf(r[a] - 0.6) < absf(r[b] - 0.6))
+	# Kavya's route first (the Day 1 goal); a real player protects it before anything else.
+	var route: Array = []
+	for p in storm.route(false):
+		var i: int = ward.idx(p.x, p.y)
+		if r[i] > 0.4:
+			route.append(i)
+	order = route + order
+	for i in order:
+		if ward.budget < 0.5:
+			break
+		var x: int = i % Ward.SIZE
+		var z: int = i / Ward.SIZE
+		var crowded := false
+		for a in ward.actions:
+			if absi(a.x - x) <= 2 and absi(a.z - z) <= 2:
+				crowded = true
+				break
+		if crowded:
+			continue
+		var id := "garden" if ward.budget >= 8.0 else ("desilt" if ward.budget >= 2.0 else "sandbag")
+		ward.place(id, x, z)
 
 
 func _on_ai_status(info: Dictionary) -> void:

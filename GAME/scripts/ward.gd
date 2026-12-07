@@ -13,12 +13,13 @@ const KAVYA_HOME := Vector2i(30, 24)   # both on roads; her route crosses the lo
 const SCHOOL := Vector2i(6, 18)
 
 ## cost in lakh rupees; radius in tiles (square); days = -1 means permanent.
+## Balanced with `--sim` playthroughs (2026-12-07): at radius 1 a full budget changed nothing.
 const ACTIONS := {
-	"desilt": {"name": "Desilt drain", "cost": 2.0, "radius": 1, "days": 2, "color": Color(0.25, 0.55, 1.0)},
-	"waste": {"name": "Waste pickup", "cost": 1.0, "radius": 2, "days": 1, "color": Color(1.0, 0.6, 0.15)},
-	"garden": {"name": "Rain garden", "cost": 4.0, "radius": 1, "days": -1, "color": Color(0.2, 0.8, 0.35)},
-	"paving": {"name": "Permeable paving", "cost": 3.0, "radius": 1, "days": -1, "color": Color(0.7, 0.7, 0.75)},
-	"sandbag": {"name": "Sandbags", "cost": 0.5, "radius": 0, "days": 1, "color": Color(0.85, 0.75, 0.5)},
+	"desilt": {"name": "Desilt drain", "cost": 2.0, "radius": 2, "days": 3, "color": Color(0.25, 0.55, 1.0)},
+	"waste": {"name": "Waste pickup", "cost": 1.0, "radius": 3, "days": 1, "color": Color(1.0, 0.6, 0.15)},
+	"garden": {"name": "Rain garden", "cost": 4.0, "radius": 2, "days": -1, "color": Color(0.2, 0.8, 0.35)},
+	"paving": {"name": "Permeable paving", "cost": 3.0, "radius": 2, "days": -1, "color": Color(0.7, 0.7, 0.75)},
+	"sandbag": {"name": "Sandbags", "cost": 0.5, "radius": 1, "days": 1, "color": Color(0.85, 0.75, 0.5)},
 }
 const ACTION_ORDER := ["desilt", "waste", "garden", "paving", "sandbag"]
 
@@ -33,6 +34,7 @@ var height := PackedFloat32Array()      # building height (visual only)
 var rain := 60.0                        # mm/hr for the current day
 var budget := 0.0                       # lakh rupees (each day's allowance is added in begin_day)
 var spent_today := 0.0
+var lake_surge := 0.0                   # extra inflow near the lake on an overflow day (that day only)
 var day := 0                            # index into Days.DAYS
 var actions: Array[Dictionary] = []     # {id, x, z, days_left, day}
 
@@ -114,6 +116,10 @@ func effective() -> Dictionary:
 	var d := drain.duplicate()
 	var w := waste.duplicate()
 	var p := paved.duplicate()
+	var f := inflow.duplicate()
+	if lake_surge > 0.0:
+		for i in N:
+			f[i] = minf(1.0, f[i] + lake_surge * pow(1.0 - lake_dist[i], 2.0))
 	var b := PackedFloat32Array()
 	b.resize(N)
 	for a in actions:
@@ -126,12 +132,14 @@ func effective() -> Dictionary:
 					continue
 				var i := idx(x, z)
 				match a.id:
-					"desilt": d[i] = minf(1.0, d[i] + 0.4)
-					"waste": w[i] = maxf(0.0, w[i] - 0.5)
-					"garden": p[i] = maxf(0.0, p[i] - 0.3)
-					"paving": p[i] = maxf(0.0, p[i] - 0.2)
+					"desilt": d[i] = minf(1.0, d[i] + 0.5)
+					"waste": w[i] = maxf(0.0, w[i] - 0.6)
+					"garden":  # soaks rain and the runoff arriving from neighbours
+						p[i] = maxf(0.0, p[i] - 0.35)
+						f[i] = maxf(0.0, f[i] - 0.25)
+					"paving": p[i] = maxf(0.0, p[i] - 0.25)
 					"sandbag": b[i] = 1.0
-	return {"drain": d, "waste": w, "paved": p, "barrier": b}
+	return {"drain": d, "waste": w, "paved": p, "inflow": f, "barrier": b}
 
 
 ## Rows for the AI service, in AI/flood_model.py FEATURES order.
@@ -140,7 +148,7 @@ func feature_rows() -> Array:
 	var rows := []
 	rows.resize(N)
 	for i in N:
-		rows[i] = [rain, e.drain[i], e.waste[i], e.paved[i], elevation[i], inflow[i], lake_dist[i], e.barrier[i]]
+		rows[i] = [rain, e.drain[i], e.waste[i], e.paved[i], elevation[i], e.inflow[i], lake_dist[i], e.barrier[i]]
 	return rows
 
 
@@ -153,7 +161,7 @@ func fallback_risk() -> PackedFloat32Array:
 	for i in N:
 		var eff_drain: float = e.drain[i] * (1.0 - 0.7 * e.waste[i])
 		var runoff: float = r * (0.25 + 0.75 * e.paved[i])
-		var inflow_eff: float = inflow[i] * (1.0 - 0.75 * e.barrier[i])
+		var inflow_eff: float = e.inflow[i] * (1.0 - 0.75 * e.barrier[i])
 		var excess: float = runoff + 0.6 * inflow_eff + 0.5 * (1.0 - lake_dist[i]) * r \
 			+ 0.35 * -elevation[i] - 0.75 * eff_drain
 		out[i] = 1.0 / (1.0 + exp(-6.0 * (excess - 0.45)))  # must match AI/flood_model.py RISK_OFFSET
@@ -179,9 +187,7 @@ func begin_day(d: Dictionary, index: int) -> void:
 	if d.get("budget_cut", false):
 		budget *= 0.5
 	budget += d.budget
-	if d.get("lake_overflow", false):
-		for i in N:
-			inflow[i] = clampf(inflow[i] + 0.35 * pow(1.0 - lake_dist[i], 2.0), 0.0, 1.0)
+	lake_surge = 0.35 if d.get("lake_overflow", false) else 0.0
 
 
 ## Overnight: temporary actions wear off, the market's waste builds up again.
