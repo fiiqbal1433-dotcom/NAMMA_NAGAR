@@ -1,0 +1,18 @@
+{
+  "samples": 50000,
+  "test_mae": 0.0249,
+  "high_risk_accuracy": 0.9816,
+  "onnx": "flood_risk.onnx",
+  "ir": "flood_risk.xml",
+  "features": [
+    "rain_mm_hr",
+    "drain_capacity",
+    "waste_load",
+    "paved_fraction",
+    "elevation_rel",
+    "upstream_inflow",
+    "lake_distance",
+    "barrier"
+  ],
+  "data": "synthetic (physics-style rule + noise), not real BBMP data"
+}

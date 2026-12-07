@@ -44,3 +44,6 @@ IMPORTS/chatgpt/staging/*
 ~$*
 .DS_Store
 Thumbs.db
+
+# Benchmarks from non-Intel dev machines are never committed (competition rule d)
+AI/benchmarks/*AMD*.json
