@@ -18,5 +18,14 @@
 - [~] Claude Code & Higgsfield — **Skipped for now**
 - [x] Update `CONNECTION_REPORT.md`, `STUDIO_READY_REPORT.md`, and report results on GitHub Issue #1
 
-## Phase 3: Production (Gated)
-- [ ] Blocked pending Intel Game for Good 2026 Ryzen-based development eligibility confirmation and target Intel PC validation
+## Phase 3: Production — "Monsoon Week" (see `DOCUMENTATION/GAME_DESIGN.md`)
+Eligibility resolved 2026-12-07: competition rule (d) says Ryzen is NOT permitted. All dev/test/demo moves to teammate's Intel Core Ultra PC.
+Deadline: **15 Dec 2026, 12:00 PM**. Phase 2 bridge / Tripo / Antigravity permission work is parked.
+
+- [ ] 7–8 Dec: Intel PC setup (Git, Godot 4.7.2, Python 3.12 + OpenVINO, Claude Code, clone repo); synthetic data; train model; ONNX → OpenVINO IR (FP16 + INT8)
+- [ ] 9–10 Dec: Godot core — isometric 32×32 ward grid, water sim, risk heatmap, 6 interventions + budget
+- [ ] 11 Dec: Citizen routing using predicted risk; 7-day story beats; character dialogue
+- [ ] 12 Dec: Art pass — CC0 assets, lighting, rain, water shader, UI
+- [ ] 13 Dec: `AI/flood_service.py` (FastAPI) ↔ Godot; CPU/GPU/NPU benchmark panel + cached fallback
+- [ ] 14 Dec: Polish, playtest, Windows build on Intel PC
+- [ ] 15 Dec AM: Demo video, pitch deck, submit before 12:00
