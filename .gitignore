@@ -1,0 +1,44 @@
+# Virtual environments & Python caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Credentials, secrets, and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*
+*secret*
+.claude/settings.local.json
+
+# Godot generated caches & imports
+**/.godot/
+*.import.cache
+export_presets.cfg.bak
+
+# Blender backup & autosave files
+*.blend1
+*.blend2
+*.blend@
+
+# Build outputs, logs, and temporary integration artifacts
+BUILDS/*
+!BUILDS/.gitkeep
+AUTOMATION/logs/*
+!AUTOMATION/logs/.gitkeep
+AUTOMATION/locks/*
+!AUTOMATION/locks/.gitkeep
+TESTS/tmp/*
+!TESTS/tmp/.gitkeep
+*.log
+*.tmp
+*.bak
+~$*
+.DS_Store
+Thumbs.db

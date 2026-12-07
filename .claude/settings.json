@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(GAME/**)",
+      "Read(AI/**)",
+      "Read(ART/**)",
+      "Read(ASSETS/**)",
+      "Read(DOCUMENTATION/**)",
+      "Read(AUTOMATION/**)",
+      "Read(TESTS/**)",
+      "Read(README.md)",
+      "Read(AGENTS.md)",
+      "Read(CLAUDE.md)",
+      "Read(TASKS.md)"
+    ],
+    "deny": [
+      "Read(.env*)",
+      "Edit(.env*)",
+      "Read(**/*secret*)",
+      "Read(**/*credential*)",
+      "Edit(.venv/**)",
+      "Edit(BUILDS/**)"
+    ]
+  }
+}
