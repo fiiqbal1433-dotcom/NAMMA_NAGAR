@@ -29,6 +29,19 @@ If the Python launcher is unavailable, use the installed Python 3.12 executable 
 
 The Windows export uses executable-relative paths: `GAME/NAMMA_NAGAR.exe` and `.pck`, `GAME/tools/chapter_basin_ai.py`, adjacent `AI/` and `runtime/` (including Python and its packages). Export templates must match the engine version. The standalone V2 Windows installer packages the game and its runtime dependencies; the optional Inno Setup configuration is retained as an alternative packaging reference.
 
+## Intel graphics support
+
+The Windows release includes Intel-aware graphics preset selection through Godot's rendering adapter detection. These presets preserve the same game content and allow manual overrides.
+
+| Intel graphics hardware | Automatic preset | Validation |
+| --- | --- | --- |
+| Intel UHD / HD Graphics | Low | Intel UHD startup verified |
+| Intel Iris Xe | Medium | Preset implemented; hardware test pending |
+| Intel integrated Arc graphics | Medium (Arc 140: High) | Preset implemented; hardware test pending |
+| Intel discrete Arc graphics | High | Preset implemented; hardware test pending |
+
+These are initial hardware-based quality presets, not measured FPS guarantees or Intel XeSS integration. OpenVINO CPU inference is the verified Intel AI technology in this release.
+
 ## Intel verification
 
 The earlier Windows export was tested on Intel Core i5-10210U / Intel UHD Graphics. Its automated Balanced-plan chapter and retry passed, using integrated OpenVINO CPU inference (0.0827 ms measured latency, synthetic regression MAE about 0.865 cm). The standalone portable benchmark measured 0.0773 ms. The simulated Balanced-plan mean peak flood depth reduction was about 76.07%. See the [Intel benchmark evidence](evidence/Intel_AI_Benchmark.json). These are machine-specific tests and simulation results, not real-world performance guarantees.
