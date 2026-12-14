@@ -3,6 +3,8 @@
 **Track 1 / PS01 Rebuild India: Intelligent Cities** · Team BAD COMPANY · Engine: Godot 4.7 · AI: OpenVINO on Intel Core Ultra (CPU/GPU/NPU)
 **Deadline:** 15 Dec 2026, 12:00 PM · **Platform rule:** all dev, testing and demo on the Intel PC.
 
+> Historical v1 design plan, not the shipped Chapter 1 V2 specification. CPU/GPU/NPU items below are original targets, not claims of completed tests. The current release and actual Intel validation are documented in the root README and `evidence/Intel_AI_Benchmark.json`.
+
 ## 1. Pitch
 Every monsoon, Bengaluru's blocked *rajakaluves* (storm-water drains) turn streets into rivers. You are the new **ward engineer** of Hosa Halli, a fictional ward based on real flood-prone areas. You have **7 days of rain**, a small budget and an **on-device AI flood forecaster**. Decide where to act before each storm. Then watch the water, and the people you're responsible for, live with what you chose.
 
