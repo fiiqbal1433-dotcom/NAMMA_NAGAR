@@ -1,5 +1,7 @@
 # NAMMA NAGAR — Phase 2 Studio Integration Report
 
+> **Current release validation (December 15, 2026):** NAMMA NAGAR Chapter 1 V2 was exported on an Intel Core i5-10210U / Intel UHD Windows laptop. The preceding export passed the automated Balanced-plan chapter and retry; integrated OpenVINO CPU latency was 0.0827 ms. The standalone Intel CPU benchmark measured 0.0773 ms (see `evidence/Intel_AI_Benchmark.json`). V2 automatic graphics startup and AI service startup were verified on Intel UHD, and the team reported successful installer operation. Full installed-V2 regression and GPU/NPU inference validation remain unverified. Earlier AMD development and test records are historical; organizer eligibility clarification remains outstanding.
+
 - **Project:** NAMMA NAGAR
 - **Team:** BAD COMPANY
 - **Competition:** Intel Game for Good 2026
@@ -90,7 +92,7 @@
   - Verified output parity against `scikit-learn` (`max abs diff = 0.00017411`).
   - **200-run CPU Latency (`AMD Ryzen 7 7445HS`, batch=1):** `mean = 0.0344 ms`, `median = 0.0275 ms`, `p95 = 0.0561 ms`, `min = 0.0252 ms`, `max = 0.1237 ms` (exit `0`).
   - **Pipeline 100-run CPU check (`ai_inference_test.py`):** `mean = 0.0416 ms`, `median = 0.0327 ms` (exit `0`).
-- **Intel Target Deployment Guide:** Written to `DOCUMENTATION/INTEL_WINDOWS_DEPLOYMENT.md`. **No Intel hardware validation is claimed**, as testing has only occurred on the AMD/NVIDIA development laptop.
+- **Intel Target Deployment Guide:** Written to `DOCUMENTATION/INTEL_WINDOWS_DEPLOYMENT.md`. At the time of this Phase 2 report, no Intel hardware validation had been performed. See the current release validation note above for subsequent Intel results.
 
 ---
 
@@ -120,7 +122,7 @@ Created in `C:\NAMMA_NAGAR\AUTOMATION\` and documented in `DOCUMENTATION/WORKFLO
 | Studio `pytest` integration suite | **PASS** | `TESTS/test_studio_integration.py` |
 | Claude Code live read/create/validate test | **BLOCKED** | Requires user sign-in (`claude auth login`) |
 | Third-party MCP installs (Blender / Godot / Meshy) | **DEFERRED** | Requires explicit user approval & Meshy auth |
-| Intel PC hardware validation | **PENDING** | Must be executed on actual Intel-powered Windows PC |
+| Intel PC hardware validation | **Pending at Phase 2; subsequently tested** | See current Intel release validation above |
 
 ### Required Manual Actions
 1. **Authenticate Claude Code:** Run `claude auth login` in a terminal to complete Anthropic authentication, then re-run the Phase 2 Claude Code read/create/validate check.
