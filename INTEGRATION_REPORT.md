@@ -1,4 +1,4 @@
-# NAMMA NAGAR — Phase 2 Studio Integration Report
+# NAMMA NAGAR — Historical Phase 2 Studio Integration Report
 
 > **Current release validation (December 15, 2026):** NAMMA NAGAR Chapter 1 V2 was exported on an Intel Core i5-10210U / Intel UHD Windows laptop. The preceding export passed the automated Balanced-plan chapter and retry; integrated OpenVINO CPU latency was 0.0827 ms. The standalone Intel CPU benchmark measured 0.0773 ms (see `evidence/Intel_AI_Benchmark.json`). V2 automatic graphics startup and AI service startup were verified on Intel UHD, and the team reported successful installer operation. Full installed-V2 regression and GPU/NPU inference validation remain unverified. Earlier AMD development and test records are historical; organizer eligibility clarification remains outstanding.
 
@@ -124,8 +124,8 @@ Created in `C:\NAMMA_NAGAR\AUTOMATION\` and documented in `DOCUMENTATION/WORKFLO
 | Third-party MCP installs (Blender / Godot / Meshy) | **DEFERRED** | Requires explicit user approval & Meshy auth |
 | Intel PC hardware validation | **Pending at Phase 2; subsequently tested** | See current Intel release validation above |
 
-### Required Manual Actions
+### Historical Phase 2 action checklist (not player installation requirements)
 1. **Authenticate Claude Code:** Run `claude auth login` in a terminal to complete Anthropic authentication, then re-run the Phase 2 Claude Code read/create/validate check.
 2. **Approve Optional MCP Servers (Optional):** Confirm if you want third-party `mcp-for-blender` installed (knowing it allows local arbitrary Python execution in Blender) or prefer keeping the verified headless Python CLI pipeline.
 3. **Authenticate Meshy (When Ready for 3D AI Assets):** Sign in at `meshy.ai` (and optionally add hosted MCP `https://mcp.meshy.ai/mcp` or `MESHY_API_KEY` after reviewing credit balance).
-4. **Confirm Competition Eligibility & Test on Intel Hardware:** Confirm Intel Game for Good 2026 rules for Ryzen-based development before starting Phase 3 production, and validate final builds/OpenVINO execution on an Intel Windows PC.
+4. **Final Intel verification:** Subsequent Intel export and CPU tests are summarized at the top of this report. The full installed-V2 regression and organizer eligibility clarification remain outstanding.
