@@ -9,15 +9,17 @@
 
 ---
 
-## Final Intel validation — December 2026
+## Final Intel validation — December 15, 2026
 
-The final Windows release was built on an Intel Core i5-10210U laptop with Intel UHD Graphics. The preceding exported build passed the automated Balanced-plan chapter and retry with OpenVINO CPU inference (0.0827 ms measured latency). The standalone Intel benchmark recorded 0.0773 ms mean inference latency and 0.865 cm MAE on synthetic holdout data; see `evidence/Intel_AI_Benchmark.json`. The V2 automatic graphics launch selected Low on Intel UHD and the AI service came online. The team subsequently reported that the standalone V2 installer worked on the Intel laptop. A complete installed-V2 regression and Intel GPU/NPU inference benchmarks have not been independently verified. These are simulation and machine-specific results, not real-world flood predictions.
+The Windows V2 release was built on an Intel Core i5-10210U laptop with Intel UHD Graphics. The team reported successful installation via the standalone setup wizard. The installed executable passed the automated Balanced-plan chapter and second-storm retry with exit code 0. OpenVINO CPU inference measured 0.2107 ms; synthetic held-out prediction MAE was 0.865 cm; simulated mean peak flood depth decreased from 108.42 cm to 25.94 cm (76.07%). A separate Intel UHD startup test verified automatic Low graphics selection.
+
+The final test was headless. Rendered gameplay, additional GPU configurations, clean-machine installation and Intel GPU/NPU inference remain separate validation tasks. These machine-specific simulation results are not real-world flood forecasts. See [README.md](README.md) for the current release results.
 
 Earlier Phase 1–2 development and tests on AMD hardware remain historical records. Eligibility under the competition's Intel-only rule requires organizer clarification.
 
 ## 1. Historical Phase 2 Studio Technology Stack
 
-| Component | Role | Current State |
+| Component | Role | Historical Phase 2 State |
 | --- | --- | --- |
 | **ChatGPT** | Lead programmer, architect, creative designer, AI engineer | Connected via GitHub issues/PRs/commits + `IMPORTS/chatgpt/` + `ART/scripts/` |
 | **Antigravity** | Local execution & automation agent | Active; orchestrates Tripo, Blender, Godot, OpenVINO, Git, and GitHub bridge |
