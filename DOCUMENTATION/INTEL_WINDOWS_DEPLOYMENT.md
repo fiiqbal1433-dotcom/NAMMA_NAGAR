@@ -1,6 +1,12 @@
 # Intel-Powered Windows PC Deployment Guide (OpenVINO + Godot)
 
-> **Validation Status:** **NOT YET TESTED ON INTEL HARDWARE.** All Phase 1–2 tests were executed on the current development laptop (**AMD Ryzen 7 7445HS + NVIDIA GeForce RTX 4050 Laptop GPU + AMD Radeon 740M**). Do not claim Intel hardware validation until executed on the target Intel-powered Windows PC.
+> **Current validation status:** Intel Windows export, CPU inference and V2 graphics startup verified; installer operation reported by the team. Earlier Phase 1–2 tests below were performed on AMD/NVIDIA hardware and are not Intel validation results.
+
+## Final Intel validation — December 2026
+
+The final Windows release was built on an Intel Core i5-10210U laptop with Intel UHD Graphics. The preceding exported build passed the automated Balanced-plan chapter and retry with OpenVINO CPU inference (0.0827 ms measured latency). The standalone Intel benchmark recorded 0.0773 ms mean inference latency and 0.865 cm MAE on synthetic holdout data; see `evidence/Intel_AI_Benchmark.json`. The V2 automatic graphics launch selected Low on Intel UHD and the AI service came online. The team subsequently reported that the standalone V2 installer worked on the Intel laptop. A complete installed-V2 regression and Intel GPU/NPU inference benchmarks have not been independently verified. These are simulation and machine-specific results, not real-world flood predictions.
+
+Earlier Phase 1–2 development and tests on AMD hardware remain historical records. Eligibility under the competition's Intel-only rule requires organizer clarification.
 
 ## 1. Why Non-Intel GPUs Appeared During Development
 
