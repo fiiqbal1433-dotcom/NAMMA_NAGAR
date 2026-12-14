@@ -17,7 +17,7 @@
 
 ## 3. Competition & Safety Rules
 
-- **Hardware Accuracy:** Current development machine is **AMD Ryzen 7 7445HS + NVIDIA GeForce RTX 4050 Laptop GPU** (`16 GB` RAM, Windows 11). Never spoof hardware specs or claim Intel PC validation until actually executed on an Intel-powered Windows PC.
-- **Eligibility Gate:** Competition permission for Ryzen-based development is pending. Keep Phase 2 restricted to environment integration and disposable tests; do **not** begin full NAMMA NAGAR game production yet.
+- **Hardware Accuracy:** The final Windows export and CPU validation were performed on Intel Core i5-10210U / Intel UHD Graphics. Earlier development used AMD Ryzen 7 7445HS + NVIDIA GeForce RTX 4050 Laptop GPU; preserve the historical records. See [Intel validation](DOCUMENTATION/INTEL_WINDOWS_DEPLOYMENT.md). Never spoof hardware or claim unmeasured results.
+- **Eligibility Gate:** Perform future competition development, testing and demonstrations on Intel-powered Windows hardware. Organizer clarification concerning earlier development remains pending; final Intel validation does not itself establish eligibility.
 - **No Unapproved Paid/Third-Party Actions:** Ask the user before purchasing subscriptions, consuming paid Meshy credits, or installing third-party MCP servers.
 - **Security:** Never disable Windows Defender/security or commit API keys/tokens.
