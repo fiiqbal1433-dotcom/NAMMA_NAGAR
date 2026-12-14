@@ -1,14 +1,16 @@
 # TASKS.md — NAMMA NAGAR Studio Task Board
 
-> **Current release validation (December 15, 2026):** NAMMA NAGAR Chapter 1 V2 was exported on an Intel Core i5-10210U / Intel UHD Windows laptop. The preceding export passed the automated Balanced-plan chapter and retry; integrated OpenVINO CPU latency was 0.0827 ms. The standalone Intel CPU benchmark measured 0.0773 ms (see `evidence/Intel_AI_Benchmark.json`). V2 automatic graphics startup and AI service startup were verified on Intel UHD, and the team reported successful installer operation. Full installed-V2 regression and GPU/NPU inference validation remain unverified. Earlier AMD development and test records are historical; organizer eligibility clarification remains outstanding.
+> **Current release validation (December 15, 2026):** Windows Chapter 1 V2 was built on an Intel Core i5-10210U / Intel UHD laptop. The team reported successful installation, and the installed executable passed the automated headless Balanced-plan chapter and second-storm retry (exit code 0). OpenVINO CPU inference: 0.2107 ms; synthetic held-out MAE: 0.865 cm; simulated peak-depth reduction: 76.07% (108.42 cm to 25.94 cm). Intel UHD automatic Low graphics startup was separately verified. Rendered playtesting, other plans on the installed build, clean-machine installation and GPU/NPU inference require separate validation. Earlier non-Intel development is historical; competition eligibility remains subject to organizer confirmation. See [README.md](README.md).
 
 ## Current V2 submission status
 - [x] Intel Windows export and CPU inference verification
 - [x] V2 Intel UHD graphics startup and AI startup
 - [x] Standalone installer created; operation reported by team
 - [x] Source and LFS assets pushed to GitHub
-- [ ] Complete installed-V2 regression
-- [ ] Gameplay demonstration video and public download access
+- [x] Installed V2 automated headless Balanced-plan chapter and retry (exit code 0)
+- [ ] Additional installed-build plan coverage and rendered gameplay checks
+- [ ] Gameplay demonstration video
+- [ ] Upload installer and submission ZIP to v2.0.0 release; confirm judge download access
 - [ ] Organizer clarification of earlier AMD development
 
 ## Phase 1: Environment Setup & Verification
