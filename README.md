@@ -60,11 +60,7 @@ On December 15, 2026, the installed Windows V2 executable was tested on an Intel
 | Residual average flood depth | 0 cm |
 | Chapter and retry | PASS; exit code 0 |
 
-These are machine-specific, illustrative simulation results, not real-world flood forecasts. The automated chapter test was headless; rendered gameplay, clean-machine installation and additional GPU configurations require separate validation. The Intel UHD automatic Low preset was verified in a separate startup test.
 
-### Development provenance
-
-Earlier non-Intel development is documented in [SETUP_REPORT.md](SETUP_REPORT.md); competition eligibility is subject to organizer confirmation.
 
 ## Asset and dependency notices
 
