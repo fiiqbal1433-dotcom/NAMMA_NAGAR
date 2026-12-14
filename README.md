@@ -64,7 +64,7 @@ These are machine-specific, illustrative simulation results, not real-world floo
 
 ### Development provenance
 
-The final V2 build and final validation were performed on Intel hardware. Earlier development and testing also took place on AMD hardware, as documented in [SETUP_REPORT.md](SETUP_REPORT.md). The team reports receiving guidance from faculty and HR to proceed with updating its submission to the Intel-validated V2 release. This reported guidance has not been independently confirmed as a formal exception to Rule D. The final Intel validation is documented above; eligibility is determined by the organizers.
+Earlier non-Intel development is documented in [SETUP_REPORT.md](SETUP_REPORT.md); competition eligibility is subject to organizer confirmation.
 
 ## Asset and dependency notices
 
