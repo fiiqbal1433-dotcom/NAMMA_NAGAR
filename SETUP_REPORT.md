@@ -18,21 +18,17 @@ The final test was headless. Rendered gameplay, additional GPU configurations, c
 Earlier Phase 1–2 development and tests on AMD hardware remain historical records. Eligibility under the competition's Intel-only rule requires organizer clarification.
 
 ---
-
-## 1. Historical December 7 Development Laptop Specifications
-
-| Component | Detected Hardware / Specification |
-| --- | --- |
-| **Operating System** | Microsoft Windows 11 Home Single Language (Build `10.0.26300`, 64-bit) |
-| **Processor (CPU)** | AMD Ryzen 7 7445HS w/ Radeon 740M Graphics (6 cores, 12 logical processors, 3201 MHz max clock) |
-| **Discrete GPU** | NVIDIA GeForce RTX 4050 Laptop GPU — 6141 MiB VRAM, Driver `621.24` (WDDM `32.0.16.2124`) |
-| **Integrated GPU** | AMD Radeon 740M Graphics (`gfx1103`) — Driver `32.0.22042.8003` |
-| **Memory (RAM)** | 16 GB DDR5 (`17,179,869,184` bytes, 5600 MT/s Hynix; `15,973,788 KB` / ~15.23 GB OS-visible) |
-| **Storage (`C:`)** | 475.86 GB total, 106.51 GB free after setup (112.75 GB free prior to setup) |
-
-> **Target Platform Compatibility Note:** At the time of the December 7 setup, development ran on an AMD Ryzen 7 + NVIDIA RTX 4050 laptop, while the competition target was an Intel-powered Windows PC. Keep AI models in standard ONNX / OpenVINO IR format and benchmark on the target Intel CPU/GPU/NPU hardware prior to submission.
-
----
+Component	Specification
+Laptop	Dell Latitude 3510
+Processor	Intel Core i5-10210U
+CPU cores	4 cores, 8 threads
+Integrated GPU	Intel UHD Graphics
+Graphics driver	31.0.101.2135
+RAM	8 GB (7.77 GB usable)
+AI framework	Intel OpenVINO 2026.5.0
+Python	3.12.10
+Game engine	Godot 4.7.2
+Final V2 validation	PASS
 
 ## 2. Installed Applications and Versions
 
