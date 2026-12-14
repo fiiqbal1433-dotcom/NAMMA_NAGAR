@@ -22,13 +22,13 @@ py -3.12 -m venv .venv
 
 If the Python launcher is unavailable, use the installed Python 3.12 executable in place of `py -3.12`. Open `GAME_Chapter1_Story/project.godot` with Godot 4.7.2. Allow the first asset import to complete, then run the project. The project entry scene is `res://scenes/street.tscn`. The adjacent `.venv` and `AI` directories are needed by the source-mode AI processes.
 
-The Windows export uses executable-relative paths: `GAME/NAMMA_NAGAR.exe` and `.pck`, `GAME/tools/chapter_basin_ai.py`, adjacent `AI/` and `runtime/` (including Python and its packages). Export templates must match the engine version. The optional Inno Setup script packages this already-built layout.
+The Windows export uses executable-relative paths: `GAME/NAMMA_NAGAR.exe` and `.pck`, `GAME/tools/chapter_basin_ai.py`, adjacent `AI/` and `runtime/` (including Python and its packages). Export templates must match the engine version. The standalone V2 Windows installer packages the game and its runtime dependencies; the optional Inno Setup configuration is retained as an alternative packaging reference.
 
 ## Intel verification
 
 The earlier Windows export was tested on Intel Core i5-10210U / Intel UHD Graphics. Its automated Balanced-plan chapter and retry passed, using integrated OpenVINO CPU inference (0.0827 ms measured latency, synthetic regression MAE about 0.865 cm). The standalone portable benchmark measured 0.0773 ms. The simulated Balanced-plan mean peak flood depth reduction was about 76.07%. These are machine-specific tests and simulation results, not real-world performance guarantees.
 
-The V2 update adds automatic initial graphics selection. The Intel UHD runtime test selected Low graphics and the AI service came online. High-end GPU selections and the full V2 regression require separate verification. Earlier development also took place on AMD hardware; final eligibility is subject to organizer clarification.
+The V2 update adds automatic initial graphics selection. The Intel UHD runtime test selected Low graphics and the AI service came online. The team subsequently reported that the V2 standalone installer worked on the Intel laptop. High-end GPU selections and the full installed V2 regression require separate verification. Earlier development also took place on AMD hardware; final eligibility is subject to organizer clarification.
 
 ## Asset and dependency notices
 
