@@ -62,9 +62,7 @@ On December 15, 2026, the installed Windows V2 executable was tested on an Intel
 
 These are machine-specific, illustrative simulation results, not real-world flood forecasts. The automated chapter test was headless; rendered gameplay, clean-machine installation and additional GPU configurations require separate validation. The Intel UHD automatic Low preset was verified in a separate startup test.
 
-Earlier Intel measurements (not the final installed V2 test): integrated CPU inference 0.0827 ms; standalone portable CPU benchmark 0.0773 ms. See [earlier Intel benchmark evidence](evidence/Intel_AI_Benchmark.json).
-
-### Development history and eligibility
+### Development provenance
 
 The final V2 build and final validation were performed on Intel hardware. Earlier development and testing also took place on AMD hardware, as documented in [SETUP_REPORT.md](SETUP_REPORT.md). The team reports receiving guidance from faculty and HR to proceed with updating its submission to the Intel-validated V2 release. This reported guidance has not been independently confirmed as a formal exception to Rule D. The final Intel validation is documented above; eligibility is determined by the organizers.
 
