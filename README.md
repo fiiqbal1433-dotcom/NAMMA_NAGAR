@@ -42,11 +42,31 @@ The Windows release includes Intel-aware graphics preset selection through Godot
 
 These are initial hardware-based quality presets, not measured FPS guarantees or Intel XeSS integration. OpenVINO CPU inference is the verified Intel AI technology in this release.
 
-## Intel verification
+## Final V2 validation — Intel Windows PC
 
-The earlier Windows export was tested on Intel Core i5-10210U / Intel UHD Graphics. Its automated Balanced-plan chapter and retry passed, using integrated OpenVINO CPU inference (0.0827 ms measured latency, synthetic regression MAE about 0.865 cm). The standalone portable benchmark measured 0.0773 ms. The simulated Balanced-plan mean peak flood depth reduction was about 76.07%. See the [Intel benchmark evidence](evidence/Intel_AI_Benchmark.json). These are machine-specific tests and simulation results, not real-world performance guarantees.
+On December 15, 2026, the installed Windows V2 executable was tested on an Intel Core i5-10210U laptop. The automated Balanced-plan chapter, including the second-storm retry, passed with exit code 0. The team also reported successful installation through the standalone setup wizard.
 
-The V2 update adds automatic initial graphics selection. The Intel UHD runtime test selected Low graphics and the AI service came online. The team subsequently reported that the V2 standalone installer worked on the Intel laptop. Final installed V2 automated chapter and retry tests passed on Intel Core i5-10210U on December 15, 2026, with exit code 0. OpenVINO CPU inference measured 0.2107 ms. High-end GPU and manual visual validation remain separate checks. Earlier development also took place on AMD hardware; final eligibility is subject to organizer clarification.
+| Final installed V2 automated test | Result |
+| --- | --- |
+| Processor | Intel Core i5-10210U |
+| AI backend / device | OpenVINO / CPU |
+| Measured basin AI inference latency | 0.2107 ms |
+| Synthetic held-out prediction MAE | 0.865 cm |
+| First storm mean peak flood depth | 108.42 cm |
+| Balanced plan mean peak flood depth | 25.94 cm |
+| Simulated peak-depth reduction | 76.07% |
+| Named residents delivered / additional workers received | 3 / 2 |
+| Exposed home approaches | 12 to 0 |
+| Residual average flood depth | 0 cm |
+| Chapter and retry | PASS; exit code 0 |
+
+These are machine-specific, illustrative simulation results, not real-world flood forecasts. The automated chapter test was headless; rendered gameplay, clean-machine installation and additional GPU configurations require separate validation. The Intel UHD automatic Low preset was verified in a separate startup test.
+
+Earlier Intel measurements (not the final installed V2 test): integrated CPU inference 0.0827 ms; standalone portable CPU benchmark 0.0773 ms. See [earlier Intel benchmark evidence](evidence/Intel_AI_Benchmark.json).
+
+### Development history and eligibility
+
+The final V2 build and final validation were performed on Intel hardware. Earlier development and testing also took place on AMD hardware, as documented in [SETUP_REPORT.md](SETUP_REPORT.md). The final Intel test does not establish compliance with the competition's Intel-only development rule; organizer clarification is required.
 
 ## Asset and dependency notices
 
