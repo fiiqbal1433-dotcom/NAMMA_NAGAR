@@ -5,11 +5,17 @@
 - **Competition:** Intel Game for Good 2026
 - **Workspace:** `C:\NAMMA_NAGAR`
 - **Private Repository:** `https://github.com/fiiqbal1433-dotcom/NAMMA_NAGAR`
-- **Overall Status:** **PHASE 2 COMPLETE — READY FOR PHASE 3 UPON ELIGIBILITY CONFIRMATION & INTEL PC VALIDATION**
+- **Overall Status:** **WINDOWS V2 RELEASE PREPARED — INTEL CPU VALIDATION COMPLETED; ELIGIBILITY CLARIFICATION PENDING**
 
 ---
 
-## 1. Official Studio Technology Stack
+## Final Intel validation — December 2026
+
+The final Windows release was built on an Intel Core i5-10210U laptop with Intel UHD Graphics. The preceding exported build passed the automated Balanced-plan chapter and retry with OpenVINO CPU inference (0.0827 ms measured latency). The standalone Intel benchmark recorded 0.0773 ms mean inference latency and 0.865 cm MAE on synthetic holdout data; see `evidence/Intel_AI_Benchmark.json`. The V2 automatic graphics launch selected Low on Intel UHD and the AI service came online. The team subsequently reported that the standalone V2 installer worked on the Intel laptop. A complete installed-V2 regression and Intel GPU/NPU inference benchmarks have not been independently verified. These are simulation and machine-specific results, not real-world flood predictions.
+
+Earlier Phase 1–2 development and tests on AMD hardware remain historical records. Eligibility under the competition's Intel-only rule requires organizer clarification.
+
+## 1. Historical Phase 2 Studio Technology Stack
 
 | Component | Role | Current State |
 | --- | --- | --- |
@@ -36,7 +42,7 @@
 
 ---
 
-## 3. Remaining Steps Before Phase 3 Production
+## 3. Historical Phase 2 Action Items
 
 1. **Optionally enable** the **`NAMMA NAGAR GitHub Bridge`** scheduled automation in the **Automations** dashboard (`sidecar://dashboard`) for unattended 15-minute GitHub polling.
-2. **Confirm Intel Game for Good 2026 eligibility** for Ryzen-based development and validate final runtime builds on an **actual Intel-powered Windows PC** ([DOCUMENTATION/INTEL_WINDOWS_DEPLOYMENT.md](DOCUMENTATION/INTEL_WINDOWS_DEPLOYMENT.md)).
+2. **Intel runtime validation:** completed to the extent described above. Organizer clarification of earlier Ryzen-based development remains outstanding ([DOCUMENTATION/INTEL_WINDOWS_DEPLOYMENT.md](DOCUMENTATION/INTEL_WINDOWS_DEPLOYMENT.md)).
