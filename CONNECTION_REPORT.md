@@ -1,5 +1,7 @@
 # NAMMA NAGAR — Tool Connection & Verification Report
 
+> **Current release validation (December 15, 2026):** NAMMA NAGAR Chapter 1 V2 was exported on an Intel Core i5-10210U / Intel UHD Windows laptop. The preceding export passed the automated Balanced-plan chapter and retry; integrated OpenVINO CPU latency was 0.0827 ms. The standalone Intel CPU benchmark measured 0.0773 ms (see `evidence/Intel_AI_Benchmark.json`). V2 automatic graphics startup and AI service startup were verified on Intel UHD, and the team reported successful installer operation. Full installed-V2 regression and GPU/NPU inference validation remain unverified. Earlier AMD development and test records are historical; organizer eligibility clarification remains outstanding.
+
 - **Project:** NAMMA NAGAR
 - **Team:** BAD COMPANY
 - **Competition:** Intel Game for Good 2026
@@ -19,7 +21,7 @@
 | **Blender (`4.5.10 LTS`)** | **CONNECTED** | Background Python CLI (`Python 3.11.11`, `bpy 4.5.10 LTS`) | Procedural `bmesh` + UVs + packed PNG + PBR + `BLENDER_EEVEE_NEXT` render + GLB export verified (`exit 0`) | Third-party Blender MCP skipped |
 | **Mixamo** | **PIPELINE READY** | Character animation source -> Blender optimization -> Godot GLB | Handled via Blender `4.5.10 LTS` FBX/GLB normalization pipeline | User web sign-in when fetching animations |
 | **Godot (`4.7.2.stable`)** | **CONNECTED** | Headless CLI + `4.7.2.stable` Windows export templates | GLB import, `SceneTree` validation, Vulkan `1.4.357` Forward+ render, Windows EXE export (`109,127,680` bytes) | Third-party Godot MCP skipped |
-| **OpenVINO (`2026.5.0`)** | **CONNECTED (CPU Baseline)** | `CPU` (`AMD Ryzen 7 7445HS`) ONNX Runtime | `test_nav_mlp.onnx` (`1,895` bytes, opset 17): `mean 0.0344–0.0621 ms` (`exit 0`) | Intel PC hardware validation **pending** |
+| **OpenVINO (`2026.5.0`)** | **CONNECTED (CPU Baseline)** | `CPU` (`AMD Ryzen 7 7445HS`) ONNX Runtime | `test_nav_mlp.onnx` (`1,895` bytes, opset 17): `mean 0.0344–0.0621 ms` (`exit 0`) | Intel validation was pending at the time; see subsequent release validation above |
 | **VS Code (`1.149.0`)** | **CONNECTED** | `ms-python.python@2026.10.0`, `ms-python.vscode-pylance@2026.4.1`, `geequlim.godot-tools@2.7.1` | `.vscode/settings.json` & `.vscode/extensions.json` configured; `code C:\NAMMA_NAGAR` opened (`exit 0`) | Signed in with GitHub (`fiiqbal1433-dotcom`) |
 | **Meshy (Optional)** | **STANDBY** | `meshy` plugin (`disabled: true`) + `AUTOMATION/meshy_ingest_and_prepare.py` | Endpoint & pipeline verified; preserved untouched | Skipped unless explicitly approved |
 | **Claude Code / Higgsfield** | **SKIPPED** | `claude 2.1.334` installed locally; Higgsfield not installed | Skipped per project directive | Deferred |
@@ -39,4 +41,4 @@
 
 ### Still Requires Human Intervention
 1. **Enabling Scheduled Polling:** By Antigravity security policy, the agent cannot auto-enable scheduled automations; user enables **`NAMMA NAGAR GitHub Bridge`** in the **Automations** dashboard (`sidecar://dashboard`) when ready for unattended 15-minute polling.
-2. **Competition Eligibility & Intel PC Validation:** Confirm Ryzen development eligibility for Intel Game for Good 2026 and validate builds/OpenVINO on an actual Intel-powered Windows PC.
+2. **Competition Eligibility & Intel PC Validation:** Subsequent Intel testing is recorded above; earlier Ryzen development eligibility remains subject to organizer clarification.
