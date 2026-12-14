@@ -1,0 +1,62 @@
+{
+  "status": "openvino",
+  "model_name": "NammaLinkedBasinV2",
+  "training_count": 3200,
+  "holdout_count": 700,
+  "warmups": 5,
+  "measured_calls": 40,
+  "training_data": "synthetic linked drainage simulation, three repairs, no reactive intervention",
+  "reference_peaks_m": [
+    0.45980459451675415,
+    0.25944122672080994,
+    0.14127005636692047
+  ],
+  "mae_m": 0.008652878925204277,
+  "reference_moderate_peaks_m": [
+    0.692221462726593,
+    0.4915289282798767,
+    0.3468646705150604
+  ],
+  "reference_stress_peaks_m": [
+    0.925880491733551,
+    0.7248630523681641,
+    0.5617152452468872
+  ],
+  "reference_model_predictions": [
+    0.4514414668083191,
+    0.24680209159851074,
+    0.15089544653892517
+  ],
+  "reference_model_moderate_predictions": [
+    0.6828943490982056,
+    0.4957393407821655,
+    0.3721926510334015
+  ],
+  "reference_model_stress_predictions": [
+    0.922874391078949,
+    0.7201024293899536,
+    0.5903733372688293
+  ],
+  "available_devices": [
+    "CPU",
+    "GPU"
+  ],
+  "device": "CPU",
+  "requested_device": "CPU",
+  "latency_ms": 0.07731749938102439,
+  "predictions": [
+    0.4514414668083191,
+    0.24680209159851074,
+    0.15089541673660278
+  ],
+  "moderate_predictions_m": [
+    0.6828942894935608,
+    0.4957394599914551,
+    0.3721926212310791
+  ],
+  "stress_predictions_m": [
+    0.9228742718696594,
+    0.7201024293899536,
+    0.5903734564781189
+  ]
+}

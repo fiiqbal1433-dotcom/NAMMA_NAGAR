@@ -1,0 +1,32 @@
+shader_type spatial;
+uniform sampler2D skin:source_color,filter_linear_mipmap_anisotropic,repeat_disable;
+uniform bool silver=false;
+uniform float brows=.04;
+uniform float stubble=0.;
+void fragment(){
+	vec3 surface=texture(skin,UV,-.28).rgb;
+	float use_skin=step(-.05,UV.x);
+	vec3 c=mix(COLOR.rgb,COLOR.rgb*surface,use_skin);
+	float x=abs(UV2.x);
+	float y=UV2.y;
+	float fiber=.5+.5*sin(366.*x+29.*y+sin(x*215.));
+	float ridge=7.459+.056*sin((x-.16)*8.4);
+	float span=smoothstep(.09,.16,x)*(1.-smoothstep(.43,.563,x));
+	float arch=(1.-smoothstep(.004,brows*1.24,abs(y-ridge+.021)))*span;
+	float lid=1.-smoothstep(.03,.115,abs(y-7.32)+.54*abs(x-.315));
+	c*=1.-lid*.44;
+	vec3 follicle=silver?vec3(.133,.104,.084):vec3(.012,.007,.004);
+	c=mix(c,follicle,arch*(.95-.1*fiber));
+	float upper=6.778-.465*x;
+	float moustache=(1.-smoothstep(.027,.098,abs(y-upper)))*(1.-smoothstep(.179,.292,x))*(.74+.26*smoothstep(.0,.029,x));
+	float beard=(1.-smoothstep(6.27,6.515+.49*x,y))*smoothstep(6.05,6.26,y)*(1.-smoothstep(.38,.59,x));
+	c=mix(c,follicle,stubble*(1.-.15*fiber)*max(.92*moustache,beard*.48));
+	float edge=smoothstep(.45,.535,COLOR.a+.008*fiber);
+	float strand=.81+.14*sin(618.*UV.x+73.*UV.y)+.08*sin(901.*UV.x);
+	c=mix(c,follicle*strand,edge);
+	ALBEDO=c;
+	float oily=smoothstep(.17,.78,surface.r)*use_skin;
+	ROUGHNESS=.66-.19*oily;
+	SPECULAR=.285;
+	BACKLIGHT=use_skin*vec3(.088,.021,.008);
+}

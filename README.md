@@ -1,33 +1,35 @@
-# NAMMA NAGAR
+# NAMMA NAGAR — The City Needs You
 
-- **Team:** BAD COMPANY
-- **Competition:** Intel Game for Good 2026
-- **Workspace:** `C:\NAMMA_NAGAR`
-- **Repository:** Private GitHub (`fiiqbal1433-dotcom/NAMMA_NAGAR`)
-- **Status:** Phase 2 Connected & Verified (awaiting optional automation enablement, Ryzen eligibility confirmation, and target Intel PC validation before full game production)
+Chapter 1: Before the Next Rain | Team BAD COMPANY
 
-## Official Technology Stack
+A Godot 3D civic flood-resilience game, with an illustrative linked-catchment simulation and OpenVINO-powered basin-plan prediction. This is an educational simulation, not a validated flood forecasting system.
 
-| Component | Role |
-| --- | --- |
-| **ChatGPT** | Lead programmer, architect, creative designer, and AI engineer |
-| **Antigravity** | Local execution and automation agent |
-| **Tripo AI** | Complex 3D asset generation (**connected & verified** via OAuth; `39` MCP tools live) |
-| **Blender (`4.5.10 LTS`)** | Procedural modelling and asset optimization (GLB export & verification) |
-| **Mixamo** | Character animations (imported via Blender into Godot FBX/GLB pipeline) |
-| **Godot (`4.7.2.stable`)** | Playable 3D game engine and Windows executable target |
-| **OpenVINO (`2026.5.0`)** | Local AI inference (`CPU` baseline verified; Intel PC validation pending) |
-| **GitHub** | Source control and automated agent communication (`github_bridge.py`) |
+## Windows release
 
-*(Claude Code, Higgsfield, third-party Blender MCP, and third-party Godot MCP are skipped.)*
+Download the installer or complete portable ZIP from the repository Releases page (once published). On Windows 10/11 x64 with a compatible Vulkan GPU and current drivers, install or extract the complete package, then launch NAMMA NAGAR. Do not run the executable separately from its resource pack, AI and runtime folders. If required, install the official Microsoft Visual C++ x64 Redistributable: https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/.
 
-## Key Studio Documents
+Graphics are selected from a GPU heuristic on the first normal launch; the game remembers settings. The automatic reset, High and Performance launchers allow overrides. Forward+ compatibility and smooth performance depend on the actual GPU and drivers. The release is not a native browser, mobile, macOS or Linux build.
 
-- [SETUP_REPORT.md](SETUP_REPORT.md) — Phase 1 hardware, software, and `.venv` report
-- [INTEGRATION_REPORT.md](INTEGRATION_REPORT.md) — Initial Phase 2 integration logs
-- [CONNECTION_REPORT.md](CONNECTION_REPORT.md) — Tool connections, Tripo MCP status, and GitHub bridge verification
-- [STUDIO_READY_REPORT.md](STUDIO_READY_REPORT.md) — Updated studio workflow and readiness summary
-- [DOCUMENTATION/GITHUB_BRIDGE_WORKFLOW.md](DOCUMENTATION/GITHUB_BRIDGE_WORKFLOW.md) — Automated ChatGPT ↔ GitHub ↔ Antigravity bridge & safeguards
-- [DOCUMENTATION/CHATGPT_COLLABORATION_WORKFLOW.md](DOCUMENTATION/CHATGPT_COLLABORATION_WORKFLOW.md) — ChatGPT code/ZIP & Blender script integration
-- [DOCUMENTATION/INTEL_WINDOWS_DEPLOYMENT.md](DOCUMENTATION/INTEL_WINDOWS_DEPLOYMENT.md) — Reproducible Intel Windows OpenVINO deployment guide
-- [TASKS.md](TASKS.md) — Studio task board
+## Source setup (Windows x64)
+
+Install Python 3.12.10, Godot 4.7.2 (editor executable), and Git LFS if the repository uses LFS. In the repository root, run these PowerShell commands:
+
+```powershell
+py -3.12 -m venv .venv
+& .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+& .\.venv\Scripts\python.exe .\GAME_Chapter1_Story\tools\chapter_basin_ai.py --device CPU --output .\basin_test.json
+```
+
+If the Python launcher is unavailable, use the installed Python 3.12 executable in place of `py -3.12`. Open `GAME_Chapter1_Story/project.godot` with Godot 4.7.2. Allow the first asset import to complete, then run the project. The project entry scene is `res://scenes/street.tscn`. The adjacent `.venv` and `AI` directories are needed by the source-mode AI processes.
+
+The Windows export uses executable-relative paths: `GAME/NAMMA_NAGAR.exe` and `.pck`, `GAME/tools/chapter_basin_ai.py`, adjacent `AI/` and `runtime/` (including Python and its packages). Export templates must match the engine version. The optional Inno Setup script packages this already-built layout.
+
+## Intel verification
+
+The earlier Windows export was tested on Intel Core i5-10210U / Intel UHD Graphics. Its automated Balanced-plan chapter and retry passed, using integrated OpenVINO CPU inference (0.0827 ms measured latency, synthetic regression MAE about 0.865 cm). The standalone portable benchmark measured 0.0773 ms. The simulated Balanced-plan mean peak flood depth reduction was about 76.07%. These are machine-specific tests and simulation results, not real-world performance guarantees.
+
+The V2 update adds automatic initial graphics selection. The Intel UHD runtime test selected Low graphics and the AI service came online. High-end GPU selections and the full V2 regression require separate verification. Earlier development also took place on AMD hardware; final eligibility is subject to organizer clarification.
+
+## Asset and dependency notices
+
+Preserve original asset attribution and third-party licenses. Confirm permission to redistribute all assets and dependency files before publishing.
