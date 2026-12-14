@@ -13,8 +13,10 @@ You are operating as the **Programming Specialist** for **Team BAD COMPANY** on 
 2. Check `AUTOMATION/locks/` for any active lock files. Do not edit files locked by Antigravity or another process.
 3. Never create or modify `.env`, credential files, `.venv/`, or `BUILDS/`.
 4. Use `C:\NAMMA_NAGAR\.venv\Scripts\python.exe` (Python `3.12.10`) for all Python execution and `pytest` runs.
-5. For OpenVINO inference on this dev laptop, default to `CPU` (stable baseline). Do not instantiate `GPU.0` (NVIDIA) and `GPU.1` (AMD) together in the same process.
+5. Perform future game development and testing on Intel-powered Windows hardware in accordance with Rule (d). Default OpenVINO inference to `CPU` (the verified Intel baseline); test additional devices separately.
 
 ## Current Phase Constraint
 
-- Phase 2 is restricted to **studio integration and disposable tests**. Do **not** start full NAMMA NAGAR game production until competition eligibility for Ryzen-based development is confirmed.
+- Chapter 1 V2 is the current Windows release. Preserve the source and test records. Do not claim results that have not been measured or change historical hardware attribution.
+
+> **Current release validation (December 15, 2026):** NAMMA NAGAR Chapter 1 V2 was exported on an Intel Core i5-10210U / Intel UHD Windows laptop. The preceding export passed the automated Balanced-plan chapter and retry; integrated OpenVINO CPU latency was 0.0827 ms. The standalone Intel CPU benchmark measured 0.0773 ms (see `evidence/Intel_AI_Benchmark.json`). V2 automatic graphics startup and AI service startup were verified on Intel UHD, and the team reported successful installer operation. Full installed-V2 regression and GPU/NPU inference validation remain unverified. Earlier AMD development and test records are historical; organizer eligibility clarification remains outstanding.
