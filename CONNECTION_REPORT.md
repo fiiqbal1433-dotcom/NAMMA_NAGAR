@@ -41,4 +41,4 @@
 
 ### Historical studio administration checklist (not needed to play V2)
 1. **Enabling Scheduled Polling:** By Antigravity security policy, the agent cannot auto-enable scheduled automations; user enables **`NAMMA NAGAR GitHub Bridge`** in the **Automations** dashboard (`sidecar://dashboard`) when ready for unattended 15-minute polling.
-2. **Competition Eligibility & Intel PC Validation:** Subsequent Intel testing is recorded above; earlier Ryzen development eligibility remains subject to organizer clarification.
+2. **Competition Eligibility & Intel PC Validation:** Subsequent Intel testing is recorded
