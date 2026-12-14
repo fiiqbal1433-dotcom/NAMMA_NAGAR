@@ -1,5 +1,16 @@
 # TASKS.md — NAMMA NAGAR Studio Task Board
 
+> **Current release validation (December 15, 2026):** NAMMA NAGAR Chapter 1 V2 was exported on an Intel Core i5-10210U / Intel UHD Windows laptop. The preceding export passed the automated Balanced-plan chapter and retry; integrated OpenVINO CPU latency was 0.0827 ms. The standalone Intel CPU benchmark measured 0.0773 ms (see `evidence/Intel_AI_Benchmark.json`). V2 automatic graphics startup and AI service startup were verified on Intel UHD, and the team reported successful installer operation. Full installed-V2 regression and GPU/NPU inference validation remain unverified. Earlier AMD development and test records are historical; organizer eligibility clarification remains outstanding.
+
+## Current V2 submission status
+- [x] Intel Windows export and CPU inference verification
+- [x] V2 Intel UHD graphics startup and AI startup
+- [x] Standalone installer created; operation reported by team
+- [x] Source and LFS assets pushed to GitHub
+- [ ] Complete installed-V2 regression
+- [ ] Gameplay demonstration video and public download access
+- [ ] Organizer clarification of earlier AMD development
+
 ## Phase 1: Environment Setup & Verification
 - [x] Inspect system hardware and installed software
 - [x] Install missing tools (VS Code, Blender 4.5.10 LTS, Godot 4.7.2 + templates, GitHub Desktop, Claude Code, uv)
@@ -18,8 +29,8 @@
 - [~] Claude Code & Higgsfield — **Skipped for now**
 - [x] Update `CONNECTION_REPORT.md`, `STUDIO_READY_REPORT.md`, and report results on GitHub Issue #1
 
-## Phase 3: Production — "Monsoon Week" (see `DOCUMENTATION/GAME_DESIGN.md`)
-Eligibility resolved 2026-12-07: competition rule (d) says Ryzen is NOT permitted. All dev/test/demo moves to teammate's Intel Core Ultra PC.
+## Historical Phase 3 plan: Production — "Monsoon Week" (see `DOCUMENTATION/GAME_DESIGN.md`)
+Original plan dated 2026-12-07: Rule (d) requires Intel-powered Windows development, testing and demonstration. The actual final validation laptop was Intel Core i5-10210U; the earlier AMD development remains subject to organizer clarification.
 Deadline: **15 Dec 2026, 12:00 PM**. Phase 2 bridge / Tripo / Antigravity permission work is parked.
 
 - [ ] 7–8 Dec: Intel PC setup (Git, Godot 4.7.2, Python 3.12 + OpenVINO, Claude Code, clone repo); synthetic data; train model; ONNX → OpenVINO IR (FP16 + INT8)
