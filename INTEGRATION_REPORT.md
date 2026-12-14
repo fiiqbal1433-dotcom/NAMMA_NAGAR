@@ -1,6 +1,6 @@
 # NAMMA NAGAR — Historical Phase 2 Studio Integration Report
 
-> **Current release validation (December 15, 2026):** NAMMA NAGAR Chapter 1 V2 was exported on an Intel Core i5-10210U / Intel UHD Windows laptop. The preceding export passed the automated Balanced-plan chapter and retry; integrated OpenVINO CPU latency was 0.0827 ms. The standalone Intel CPU benchmark measured 0.0773 ms (see `evidence/Intel_AI_Benchmark.json`). V2 automatic graphics startup and AI service startup were verified on Intel UHD, and the team reported successful installer operation. Full installed-V2 regression and GPU/NPU inference validation remain unverified. Earlier AMD development and test records are historical; organizer eligibility clarification remains outstanding.
+> **Current release validation (December 15, 2026):** Windows Chapter 1 V2 was built on an Intel Core i5-10210U / Intel UHD laptop. The team reported successful installation, and the installed executable passed the automated headless Balanced-plan chapter and second-storm retry (exit code 0). OpenVINO CPU inference: 0.2107 ms; synthetic held-out MAE: 0.865 cm; simulated peak-depth reduction: 76.07% (108.42 cm to 25.94 cm). Intel UHD automatic Low graphics startup was separately verified. Rendered playtesting, other plans on the installed build, clean-machine installation and GPU/NPU inference require separate validation. Earlier non-Intel development is historical; competition eligibility remains subject to organizer confirmation. See [README.md](README.md).
 
 - **Project:** NAMMA NAGAR
 - **Team:** BAD COMPANY
@@ -9,7 +9,7 @@
 - **Date:** 2026-12-07
 - **Workspace:** `C:\NAMMA_NAGAR`
 - **Development Hardware:** AMD Ryzen 7 7445HS (6C/12T), NVIDIA GeForce RTX 4050 Laptop GPU (`6141 MiB`), AMD Radeon 740M (`gfx1103`), 16 GB DDR5, Windows 11 Home Single Language (`10.0.26300`)
-- **Competition Eligibility Gate:** Ryzen-based development permission is pending; Phase 2 is restricted to environment integration and disposable tests. Full game production has **not** started.
+- **Historical Phase 2 eligibility note (December 7):** Ryzen-based development permission was pending; the phase was described as environment integration and disposable tests. At that time, full game production had not started.
 
 ---
 
@@ -128,4 +128,4 @@ Created in `C:\NAMMA_NAGAR\AUTOMATION\` and documented in `DOCUMENTATION/WORKFLO
 1. **Authenticate Claude Code:** Run `claude auth login` in a terminal to complete Anthropic authentication, then re-run the Phase 2 Claude Code read/create/validate check.
 2. **Approve Optional MCP Servers (Optional):** Confirm if you want third-party `mcp-for-blender` installed (knowing it allows local arbitrary Python execution in Blender) or prefer keeping the verified headless Python CLI pipeline.
 3. **Authenticate Meshy (When Ready for 3D AI Assets):** Sign in at `meshy.ai` (and optionally add hosted MCP `https://mcp.meshy.ai/mcp` or `MESHY_API_KEY` after reviewing credit balance).
-4. **Final Intel verification:** Subsequent Intel export and CPU tests are summarized at the top of this report. The full installed-V2 regression and organizer eligibility clarification remain outstanding.
+4. **Final Intel verification:** Subsequent Intel export and CPU tests are summarized at the top of this report. The installed V2 automated Balanced-plan chapter and retry passed; broader validation and organizer eligibility clarification remain outstanding.
