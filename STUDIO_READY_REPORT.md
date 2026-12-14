@@ -42,7 +42,7 @@ Earlier Phase 1–2 development and tests on AMD hardware remain historical reco
 
 ---
 
-## 3. Historical Phase 2 Action Items
+## 3. Historical Phase 2 administration (not needed to play V2)
 
 1. **Optionally enable** the **`NAMMA NAGAR GitHub Bridge`** scheduled automation in the **Automations** dashboard (`sidecar://dashboard`) for unattended 15-minute GitHub polling.
 2. **Intel runtime validation:** completed to the extent described above. Organizer clarification of earlier Ryzen-based development remains outstanding ([DOCUMENTATION/INTEL_WINDOWS_DEPLOYMENT.md](DOCUMENTATION/INTEL_WINDOWS_DEPLOYMENT.md)).
