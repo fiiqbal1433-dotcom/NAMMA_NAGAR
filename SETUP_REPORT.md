@@ -9,9 +9,11 @@
 
 ---
 
-## Final Intel validation — December 2026
+## Final Intel validation — December 15, 2026
 
-The final Windows release was built on an Intel Core i5-10210U laptop with Intel UHD Graphics. The preceding exported build passed the automated Balanced-plan chapter and retry with OpenVINO CPU inference (0.0827 ms measured latency). The standalone Intel benchmark recorded 0.0773 ms mean inference latency and 0.865 cm MAE on synthetic holdout data; see `evidence/Intel_AI_Benchmark.json`. The V2 automatic graphics launch selected Low on Intel UHD and the AI service came online. The team subsequently reported that the standalone V2 installer worked on the Intel laptop. A complete installed-V2 regression and Intel GPU/NPU inference benchmarks have not been independently verified. These are simulation and machine-specific results, not real-world flood predictions.
+The Windows V2 release was built on an Intel Core i5-10210U laptop with Intel UHD Graphics. The team reported successful installation via the standalone setup wizard. The installed executable passed the automated Balanced-plan chapter and second-storm retry with exit code 0. OpenVINO CPU inference measured 0.2107 ms; synthetic held-out prediction MAE was 0.865 cm; simulated mean peak flood depth decreased from 108.42 cm to 25.94 cm (76.07%). A separate Intel UHD startup test verified automatic Low graphics selection.
+
+The final test was headless. Rendered gameplay, additional GPU configurations, clean-machine installation and Intel GPU/NPU inference remain separate validation tasks. These machine-specific simulation results are not real-world flood forecasts. See [README.md](README.md) for the current release results.
 
 Earlier Phase 1–2 development and tests on AMD hardware remain historical records. Eligibility under the competition's Intel-only rule requires organizer clarification.
 
@@ -28,7 +30,7 @@ Earlier Phase 1–2 development and tests on AMD hardware remain historical reco
 | **Memory (RAM)** | 16 GB DDR5 (`17,179,869,184` bytes, 5600 MT/s Hynix; `15,973,788 KB` / ~15.23 GB OS-visible) |
 | **Storage (`C:`)** | 475.86 GB total, 106.51 GB free after setup (112.75 GB free prior to setup) |
 
-> **Target Platform Compatibility Note:** Development is running on an AMD Ryzen 7 + NVIDIA RTX 4050 laptop, while the competition target is an Intel-powered Windows PC. Keep AI models in standard ONNX / OpenVINO IR format and benchmark on the target Intel CPU/GPU/NPU hardware prior to submission.
+> **Target Platform Compatibility Note:** At the time of the December 7 setup, development ran on an AMD Ryzen 7 + NVIDIA RTX 4050 laptop, while the competition target was an Intel-powered Windows PC. Keep AI models in standard ONNX / OpenVINO IR format and benchmark on the target Intel CPU/GPU/NPU hardware prior to submission.
 
 ---
 
@@ -125,7 +127,7 @@ No core installation or tool verification failed. Three compatibility nuances we
    - Launch **GitHub Desktop** to sign in to your GitHub account.
    - Launch **VS Code** and install preferred extensions (e.g., `godot-tools`, `Python`, `Pylance`).
 3. **Optional Git Enhancements:** Configure `git config --global user.name` and `user.email`, and install `GitHub.GitLFS` (or full `Git.Git`) if you need `git lfs` from the command line for large 3D/ONNX assets.
-4. **Target Hardware Validation:** Subsequently completed on Intel for the export and CPU inference as described in the final Intel validation section; full installed-V2 regression remains unverified.
+4. **Target Hardware Validation:** Subsequently completed on Intel for the export, CPU inference and installed V2 automated Balanced-plan chapter and retry, as described above.
 
 ---
 
