@@ -1,4 +1,4 @@
-# NAMMA NAGAR — Tool Connection & Verification Report
+# NAMMA NAGAR — Historical Tool Connection & Verification Report
 
 > **Current release validation (December 15, 2026):** NAMMA NAGAR Chapter 1 V2 was exported on an Intel Core i5-10210U / Intel UHD Windows laptop. The preceding export passed the automated Balanced-plan chapter and retry; integrated OpenVINO CPU latency was 0.0827 ms. The standalone Intel CPU benchmark measured 0.0773 ms (see `evidence/Intel_AI_Benchmark.json`). V2 automatic graphics startup and AI service startup were verified on Intel UHD, and the team reported successful installer operation. Full installed-V2 regression and GPU/NPU inference validation remain unverified. Earlier AMD development and test records are historical; organizer eligibility clarification remains outstanding.
 
@@ -39,6 +39,6 @@
 2. **Native Antigravity Scheduled Automation (`NAMMA NAGAR GitHub Bridge`):**
    - Created in Antigravity (`CRON_TZ=Asia/Kolkata */15 * * * *`, workspace `file:///C:/NAMMA_NAGAR`, least-privilege command/file grants, **disabled by default**).
 
-### Still Requires Human Intervention
+### Historical studio administration checklist (not needed to play V2)
 1. **Enabling Scheduled Polling:** By Antigravity security policy, the agent cannot auto-enable scheduled automations; user enables **`NAMMA NAGAR GitHub Bridge`** in the **Automations** dashboard (`sidecar://dashboard`) when ready for unattended 15-minute polling.
 2. **Competition Eligibility & Intel PC Validation:** Subsequent Intel testing is recorded above; earlier Ryzen development eligibility remains subject to organizer clarification.
