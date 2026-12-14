@@ -9,7 +9,15 @@
 
 ---
 
-## 1. Actual Laptop Specifications
+## Final Intel validation — December 2026
+
+The final Windows release was built on an Intel Core i5-10210U laptop with Intel UHD Graphics. The preceding exported build passed the automated Balanced-plan chapter and retry with OpenVINO CPU inference (0.0827 ms measured latency). The standalone Intel benchmark recorded 0.0773 ms mean inference latency and 0.865 cm MAE on synthetic holdout data; see `evidence/Intel_AI_Benchmark.json`. The V2 automatic graphics launch selected Low on Intel UHD and the AI service came online. The team subsequently reported that the standalone V2 installer worked on the Intel laptop. A complete installed-V2 regression and Intel GPU/NPU inference benchmarks have not been independently verified. These are simulation and machine-specific results, not real-world flood predictions.
+
+Earlier Phase 1–2 development and tests on AMD hardware remain historical records. Eligibility under the competition's Intel-only rule requires organizer clarification.
+
+---
+
+## 1. Historical December 7 Development Laptop Specifications
 
 | Component | Detected Hardware / Specification |
 | --- | --- |
@@ -117,7 +125,7 @@ No core installation or tool verification failed. Three compatibility nuances we
    - Launch **GitHub Desktop** to sign in to your GitHub account.
    - Launch **VS Code** and install preferred extensions (e.g., `godot-tools`, `Python`, `Pylance`).
 3. **Optional Git Enhancements:** Configure `git config --global user.name` and `user.email`, and install `GitHub.GitLFS` (or full `Git.Git`) if you need `git lfs` from the command line for large 3D/ONNX assets.
-4. **Target Hardware Validation:** Test exported Godot builds and OpenVINO inference on the target Intel-powered Windows PC before the Intel Game for Good 2026 submission.
+4. **Target Hardware Validation:** Subsequently completed on Intel for the export and CPU inference as described in the final Intel validation section; full installed-V2 regression remains unverified.
 
 ---
 
