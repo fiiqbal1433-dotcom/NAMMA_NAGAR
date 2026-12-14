@@ -109,13 +109,9 @@ Virtual environment created with `uv venv` using Python `3.12.10`. Dependency ch
 
 No core installation or tool verification failed. Three compatibility nuances were observed and should be kept in mind during development:
 
-1. **OpenVINO `ai.onnx.ml` / `ZipMap` Operator Support:** Converting a `scikit-learn` `LogisticRegression` classifier with default `skl2onnx` options emits `ai.onnx.ml.LinearClassifier` and `ZipMap` (`output_probability`), which OpenVINO `2026.5.0`'s ONNX frontend rejects (`Unsupported value_info type: output_probability` / `No conversion rule found for operations: ai.onnx.ml.LinearClassifier`). Use standard tensor ONNX ops (e.g., neural networks / `MLPRegressor` / PyTorch ONNX exports) or OpenVINO IR when targeting OpenVINO.
-2. **Multi-Vendor OpenCL Teardown in One Process:** Compiling models on both `GPU.0` (NVIDIA OpenCL) and `GPU.1` (AMD OpenCL) inside the **same** Python process produced exit code `-1073740791` (`0xC0000409`) during process teardown after inference completed. Running inference on a single selected device (`CPU`, `GPU.0`, or `GPU.1`) per process exited cleanly with code `0`.
-3. **Git `MinGit` vs Full Git for Windows:** Pre-installed `MinGit` (`2.56.1.windows.1`) satisfies `git` CLI usage without duplicate installation, but does not include the standalone `git-lfs` CLI binary or Git Bash GUI (`GitHub Desktop` bundles Git/LFS internally).
 
----
 
-## 5. Historical setup checklist (December 7; superseded for players)
+## . Historical setup checklist (December 7; superseded for players)
 
 1. **Open a fresh terminal session** so applications pick up the updated Windows User `PATH` (`uv`, `claude`, `blender`, `godot`, `code`).
 2. **Sign in / Authenticate tools:**
