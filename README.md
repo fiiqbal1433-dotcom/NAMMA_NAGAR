@@ -66,7 +66,7 @@ Earlier Intel measurements (not the final installed V2 test): integrated CPU inf
 
 ### Development history and eligibility
 
-The final V2 build and final validation were performed on Intel hardware. Earlier development and testing also took place on AMD hardware, as documented in [SETUP_REPORT.md](SETUP_REPORT.md). The final Intel test does not establish compliance with the competition's Intel-only development rule; organizer clarification is required.
+The final V2 build and final validation were performed on Intel hardware. Earlier development and testing also took place on AMD hardware, as documented in [SETUP_REPORT.md](SETUP_REPORT.md). The team reports receiving guidance from faculty and HR to proceed with updating its submission to the Intel-validated V2 release. This reported guidance has not been independently confirmed as a formal exception to Rule D. The final Intel validation is documented above; eligibility is determined by the organizers.
 
 ## Asset and dependency notices
 
