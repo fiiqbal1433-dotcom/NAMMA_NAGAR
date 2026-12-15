@@ -20,7 +20,7 @@ if (-not (Test-Path -LiteralPath $PythonExe -PathType Leaf)) {
 }
 $PythonExe = (Resolve-Path -LiteralPath $PythonExe).Path
 $Evidence = Join-Path $env:LOCALAPPDATA ('NAMMA_NAGAR\validation\' + [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff'))
-New-Item -ItemType Directory -Path $Evidence -ErrorAction Stop | Out-Null
+New-Item -ItemType Directory -Path $Evidence -Force -ErrorAction Stop | Out-Null
 $Project = Join-Path $Root 'GAME_Chapter1_Story'
 $Tool = Join-Path $Project 'tools\chapter_basin_ai.py'
 $Report = [ordered]@{
@@ -45,7 +45,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Cannot enumerate tracked files.' }
     $TextExtensions = '\.(md|txt|json|log|cfg|ini|gd|py|ps1|cmd|bat|iss|tscn|tres|godot|xml|csv|ya?ml|toml|html|js|shader|gdshader)$'
     $HardwarePattern = '(?i)\bRyzen\b|7445HS|RTX\s*4050|Radeon\s*740M'
-    $Matches = @()
+    $ReferencePaths = @()
     $Unread = @()
     $Count = 0
     foreach ($Relative in $Tracked) {
@@ -53,12 +53,12 @@ try {
         if ($Relative -notmatch $TextExtensions -and $Relative -notmatch '(^|/)\.(gitignore|gitattributes)$') { continue }
         try {
             $Count++
-            if (Select-String -LiteralPath $File -Pattern $HardwarePattern -Quiet -ErrorAction Stop) { $Matches += $Relative }
+            if (Select-String -LiteralPath $File -Pattern $HardwarePattern -Quiet -ErrorAction Stop) { $ReferencePaths += $Relative }
         } catch { $Unread += $Relative }
     }
     $Report['tracked_file_count'] = $Tracked.Count
     $Report['text_files_scanned'] = $Count
-    $Report['historical_or_hardware_reference_paths'] = $Matches
+    $Report['historical_or_hardware_reference_paths'] = $ReferencePaths
     $Report['text_scan_unreadable'] = $Unread
     # References are reported, not removed or reclassified as Intel evidence.
     & $PythonExe -m pip check
@@ -115,7 +115,7 @@ try {
                     continue
                 }
                 $ZipTextCount++
-                $Reader = New-Object System.IO.StreamReader($Entry.Open())
+                $Reader = [IO.StreamReader]::new($Entry.Open())
                 try {
                     while (-not $Reader.EndOfStream) {
                         if ($Reader.ReadLine() -match $HardwarePattern) { $ZipMatches += $Entry.FullName; break }
