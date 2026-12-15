@@ -5,7 +5,12 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-. "C:\NAMMA_NAGAR\AUTOMATION\logger.ps1"
+. (Join-Path $PSScriptRoot "logger.ps1")
+$Root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$cpus = @(Get-CimInstance Win32_Processor)
+if (-not $cpus.Count -or @($cpus | Where-Object Manufacturer -ne 'GenuineIntel').Count -gt 0 -or -not [Environment]::Is64BitOperatingSystem) {
+    throw 'Current studio validation requires Intel-powered Windows x64.'
+}
 
 $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User")
 $logPath = New-StudioLog -WorkflowName "studio_pipeline"
@@ -34,7 +39,7 @@ try {
     Write-StudioLog -LogPath $logPath -Message "Acquired pipeline lock: $lockFile"
 
     if ($DisposableTest) {
-        $workDir = "C:\NAMMA_NAGAR\TESTS\tmp\pipeline_disposable"
+        $workDir = "$Root\TESTS\tmp\pipeline_disposable"
         Remove-Item -Path $workDir -Recurse -Force -ErrorAction SilentlyContinue
         New-Item -ItemType Directory -Force -Path $workDir | Out-Null
 
@@ -46,13 +51,13 @@ try {
         # 1. Blender procedural scene generation
         Write-StudioLog -LogPath $logPath -Message "Step 1: Generating disposable Blender scene"
         Invoke-LoggedCommand -Tag "blender-gen" -Command {
-            & blender --background --python "C:\NAMMA_NAGAR\AUTOMATION\blender_generate.py" -- --output $blendFile --name "DisposableTest"
+            & blender --background --python "$Root\AUTOMATION\blender_generate.py" -- --output $blendFile --name "DisposableTest"
         }
 
         # 2. Blender GLB export + binary glTF validation
         Write-StudioLog -LogPath $logPath -Message "Step 2: Exporting and validating GLB"
         Invoke-LoggedCommand -Tag "blender-glb" -Command {
-            & blender --background $blendFile --python "C:\NAMMA_NAGAR\AUTOMATION\blender_export_glb.py" -- --output $glbFile
+            & blender --background $blendFile --python "$Root\AUTOMATION\blender_export_glb.py" -- --output $glbFile
         }
 
         # 3. Scaffold disposable Godot project referencing the GLB
@@ -64,11 +69,11 @@ try {
         $presets = "[preset.0]`n`nname=`"Windows Desktop`"`nplatform=`"Windows Desktop`"`nrunnable=true`ncustom_features=`"`"`nexport_filter=`"all_resources`"`ninclude_filter=`"`"`nexclude_filter=`"`"`nexport_path=`"$($exePath -replace '\\','/')`"`n`n[preset.0.options]`n`nbinary_format/architecture=`"x86_64`"`n"
         [System.IO.File]::WriteAllText((Join-Path $godotDir "export_presets.cfg"), $presets, $utf8NoBom)
 
-        & "C:\NAMMA_NAGAR\AUTOMATION\godot_import_and_validate.ps1" -ProjectDir $godotDir -AssetGlbPath $glbFile -TargetAssetRelPath "assets/test_scene.glb" -LogPath $logPath
+        & "$Root\AUTOMATION\godot_import_and_validate.ps1" -ProjectDir $godotDir -AssetGlbPath $glbFile -TargetAssetRelPath "assets/test_scene.glb" -LogPath $logPath
 
         # 4. Godot Windows executable build
         Write-StudioLog -LogPath $logPath -Message "Step 4: Building disposable Windows executable"
-        & "C:\NAMMA_NAGAR\AUTOMATION\godot_build_windows.ps1" -ProjectDir $godotDir -OutputExePath $exePath -LogPath $logPath
+        & "$Root\AUTOMATION\godot_build_windows.ps1" -ProjectDir $godotDir -OutputExePath $exePath -LogPath $logPath
 
         # 5. Smoke-run exported executable (rendering & headless check)
         Write-StudioLog -LogPath $logPath -Message "Step 5a: Running exported Windows executable (--headless --quit)"
@@ -83,17 +88,17 @@ try {
 
         # 6. OpenVINO CPU inference test
         Write-StudioLog -LogPath $logPath -Message "Step 6: Running OpenVINO CPU inference test"
-        $onnxPath = "C:\NAMMA_NAGAR\TESTS\tmp\test_nav_mlp.onnx"
+        $onnxPath = "$Root\TESTS\tmp\test_nav_mlp.onnx"
         if (-not (Test-Path $onnxPath)) {
             Invoke-LoggedCommand -Tag "ov-setup" -Command {
-                & "C:\NAMMA_NAGAR\.venv\Scripts\python.exe" "C:\NAMMA_NAGAR\TESTS\test_openvino_cpu.py"
+                & "$Root\.venv\Scripts\python.exe" "$Root\TESTS\test_openvino_cpu.py"
             }
         }
         Invoke-LoggedCommand -Tag "ov-test" -Command {
-            & "C:\NAMMA_NAGAR\.venv\Scripts\python.exe" "C:\NAMMA_NAGAR\AUTOMATION\ai_inference_test.py" --model $onnxPath --runs 100
+            & "$Root\.venv\Scripts\python.exe" "$Root\AUTOMATION\ai_inference_test.py" --model $onnxPath --runs 100
         }
     } else {
-        Write-StudioLog -LogPath $logPath -Message "Non-disposable mode is gated pending Ryzen competition eligibility confirmation." -Level "WARN"
+        Write-StudioLog -LogPath $logPath -Message "Non-disposable mode is intentionally disabled. Use verify_intel_release.ps1 for current Chapter 1 validation without rebuilding." -Level "WARN"
     }
 } finally {
     if ($lockFile) {
@@ -103,7 +108,7 @@ try {
 }
 
 if ($CreateGitCheckpoint) {
-    & "C:\NAMMA_NAGAR\AUTOMATION\git_checkpoint.ps1" -Message $CommitMessage -LogPath $logPath
+    & "$Root\AUTOMATION\git_checkpoint.ps1" -Message $CommitMessage -LogPath $logPath
 }
 
 Write-StudioLog -LogPath $logPath -Message "STUDIO_PIPELINE_COMPLETE"
