@@ -103,8 +103,17 @@ def main():
             model=ov.Model([y],[x],"NammaLinkedBasinV2")
             core=ov.Core()
             result["available_devices"]=list(core.available_devices)
-            compiled=core.compile_model(model,args.device)
+            # Optimize the interactive plan prediction for low latency rather than throughput.
+            compiled=core.compile_model(model,args.device,{"PERFORMANCE_HINT":"LATENCY"})
             actual_devices=list(compiled.get_property("EXECUTION_DEVICES"))
+            # Report actual hardware when the plugin exposes it; never infer the CPU brand from a label.
+            device_names={}
+            for device in actual_devices:
+                try:
+                    device_names[device]=str(core.get_property(device,"FULL_DEVICE_NAME")).strip()
+                except Exception:
+                    pass
+            result["execution_device_names"]=device_names
             request=compiled.create_infer_request()
             sample=norm(SCENARIOS).astype(np.float32)
             for _ in range(5):
