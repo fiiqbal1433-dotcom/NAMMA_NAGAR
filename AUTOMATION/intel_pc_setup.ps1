@@ -1,11 +1,11 @@
-# NAMMA NAGAR - one-shot setup for the Intel Core Ultra dev/demo PC.
+# NAMMA NAGAR - setup for the Intel-powered Windows Chapter 1 development PC.
 # Run in a normal PowerShell window:
 #   powershell -ExecutionPolicy Bypass -File .\intel_pc_setup.ps1
 # You will be asked to: accept winget/installer prompts (UAC) and sign in to GitHub in the browser when cloning.
 # Safe to re-run: each step skips what is already installed.
 
 $ErrorActionPreference = 'Stop'
-$Root      = 'C:\NAMMA_NAGAR'
+$Root      = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $RepoUrl   = 'https://github.com/fiiqbal1433-dotcom/NAMMA_NAGAR.git'
 $GodotVer  = '4.7.2-stable'
 $GodotDir  = "$env:LOCALAPPDATA\Programs\Godot"
@@ -22,7 +22,7 @@ Step 'Hardware check'
 $cpu = (Get-CimInstance Win32_Processor | Select-Object -First 1).Name
 Write-Host "CPU: $cpu"
 if ($cpu -notmatch 'Intel') { throw 'This is not an Intel CPU. Competition rule (d) requires an Intel PC. Stopping.' }
-if ($cpu -notmatch 'Ultra') { Write-Warning 'Not a Core Ultra: no NPU expected. Setup continues; NPU benchmark will be unavailable.' }
+if ($cpu -notmatch 'Ultra') { Write-Warning 'Non-Core Ultra CPU: CPU validation is supported; NPU availability must be checked separately.' }
 Get-CimInstance Win32_VideoController | ForEach-Object { Write-Host "GPU: $($_.Name)" }
 
 # 1. Git + Python 3.12 via winget
@@ -46,20 +46,25 @@ if (-not (Test-Path $GodotExe)) {
 }
 & $GodotExe --version --headless
 
-# 3. Claude Code (official installer)
-Step 'Claude Code'
-if (-not (Test-Path "$env:USERPROFILE\.local\bin\claude.exe")) { Invoke-RestMethod https://claude.ai/install.ps1 | Invoke-Expression }
+# 3. Optional developer tools are not required for the current game.
 
-# 4. Clone repo (browser sign-in to GitHub will pop up for the private repo)
-Step 'Clone repository'
-if (-not (Test-Path "$Root\.git")) { git clone $RepoUrl $Root } else { git -C $Root pull --ff-only }
+# 4. Retrieve the current project assets without changing tracked source files.
+Step 'Git LFS assets'
+if (-not (Test-Path "$Root\.git")) { throw 'Run this script from the existing Git checkout.' }
+& git -C $Root lfs install --local
+if ($LASTEXITCODE -ne 0) { throw 'Git LFS is required.' }
+& git -C $Root lfs pull
+if ($LASTEXITCODE -ne 0) { throw 'Git LFS pull failed.' }
 
 # 5. Python venv + pinned packages
 Step 'Python venv + OpenVINO'
 if (-not (Test-Path "$Root\.venv\Scripts\python.exe")) { & $Py -m venv "$Root\.venv" }
 $VPy = "$Root\.venv\Scripts\python.exe"
 & $VPy -m pip install --upgrade pip --quiet
-& $VPy -m pip install -r "$Root\AI\requirements.txt" --quiet
+& $VPy -m pip install -r "$Root\requirements.txt" --quiet
+if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed.' }
+& $VPy -m pip check
+if ($LASTEXITCODE -ne 0) { throw 'Dependency consistency check failed.' }
 
 # 6. OpenVINO device check - one process per run, report what is really there
 Step 'OpenVINO devices'
@@ -67,4 +72,4 @@ Step 'OpenVINO devices'
 Write-Host "`nIf NPU is missing on a Core Ultra: install/update the Intel NPU driver from intel.com, reboot, re-run this script." -ForegroundColor Yellow
 
 Step 'DONE'
-Write-Host "Next: open a terminal in $Root, run 'claude', and say: Intel PC ready."
+Write-Host "Open $Root\GAME_Chapter1_Story\project.godot in Godot. Run the Intel verification procedure in README.md."
