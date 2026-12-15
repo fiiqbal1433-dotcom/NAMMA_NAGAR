@@ -140,7 +140,9 @@ with zipfile.ZipFile(out, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=4
 with zipfile.ZipFile(out) as z:
     assert z.testzip() is None, "ZIP CRC check failed"
 '@
-& $PythonExe -c $zipScript $Package $Zip
+$ZipHelper = Join-Path $Release 'zip_release.py'
+[IO.File]::WriteAllText($ZipHelper, $zipScript, (New-Object Text.UTF8Encoding($false)))
+& $PythonExe $ZipHelper $Package $Zip
 CheckExit 'ZIP creation and CRC check'
 $Setup = Join-Path $Release 'NAMMA_NAGAR_Setup.exe'
 & (Join-Path $PSScriptRoot 'build_release_installer.ps1') -Zip $Zip -OutputExe $Setup
@@ -164,7 +166,9 @@ with open(zipname, "rb") as f:
 assert h.hexdigest() == expected, "Installer payload does not match ZIP"
 print("Installer payload SHA256 verified:", expected)
 '@
-& $PythonExe -c $checkInstaller $Setup $Zip
+$InstallerHelper = Join-Path $Release 'check_installer.py'
+[IO.File]::WriteAllText($InstallerHelper, $checkInstaller, (New-Object Text.UTF8Encoding($false)))
+& $PythonExe $InstallerHelper $Setup $Zip
 CheckExit 'Installer embedded ZIP verification'
 $live = (GitRun @('ls-remote','origin','refs/heads/main'))
 if (($live -split '\s+')[0] -ne $commit) { throw 'Remote main advanced during build; do not label this package as latest.' }
