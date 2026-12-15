@@ -1,6 +1,21 @@
 # NAMMA NAGAR — Connected Studio Automation Workflow
 
-All scripts live in `C:\NAMMA_NAGAR\AUTOMATION\` and share structured logging (`AUTOMATION/logs/`) and edit locks (`AUTOMATION/locks/`) via `logger.ps1`.
+The current development and release target is Intel-powered Windows x64. Use the existing Git checkout as the project root; the active game is `GAME_Chapter1_Story/`. See the [current release workflow](../README.md#synchronize-and-rebuild-on-intel-windows) and [validation instructions](../README.md#verify-on-intel-without-rebuilding). The original development evidence remains in the dated setup and integration reports, not as current operating instructions.
+
+Automation scripts live in `AUTOMATION/` and share structured logging and edit locks via `logger.ps1`.
+
+## Current release workflow
+
+From the existing checkout on the Intel development PC, with a clean working tree:
+
+```powershell
+git pull --ff-only origin main
+powershell -NoProfile -ExecutionPolicy Bypass -File .\AUTOMATION\sync_and_rebuild_intel.ps1
+```
+
+This stages a new Windows export and installer and checks the actual source revision, hardware and automated tests. Do not distribute the staged output until the run succeeds and installation and rendered gameplay have been checked. Runtime playback remains Windows x64 compatible without a CPU-vendor lock.
+
+The disposable pipeline below is a separate studio integration fixture, not the Chapter 1 release process.
 
 ## Individual Automation Scripts
 
@@ -31,7 +46,7 @@ Exit-StudioLock
 ### Run Disposable Integration Pipeline
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File C:\NAMMA_NAGAR\AUTOMATION\run_studio_pipeline.ps1 -DisposableTest
+powershell -ExecutionPolicy Bypass -File .\AUTOMATION\run_studio_pipeline.ps1 -DisposableTest
 ```
 
 Add `-CreateGitCheckpoint -CommitMessage "chore: checkpoint"` to automatically commit tracked changes after the lock releases.
