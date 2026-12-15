@@ -1,5 +1,7 @@
 # ChatGPT Collaboration Workflow
 
+The current game project is `GAME_Chapter1_Story/`. The older `GAME/` examples below describe the original studio/prototype workflow, not the Chapter 1 release path.
+
 ## Updated Studio Responsibilities
 
 | Contributor / Tool | Role |
@@ -8,7 +10,7 @@
 | **Antigravity** | Local execution agent, software integration, asset pipeline runner, automation, testing, and debugging |
 | **Blender (`4.5.10 LTS`)** | Procedural 3D geometry, buildings, vehicles, roads, PBR materials, textures, rendering, and GLB export |
 | **Godot (`4.7.2.stable`)** | Playable 3D game engine and Windows executable target |
-| **OpenVINO (`2026.5.0`)** | Local gameplay AI (`CPU` baseline; Intel PC validation pending) |
+| **OpenVINO (`2026.5.0`)** | Local gameplay AI (OpenVINO CPU baseline verified on the installed Intel V2 build; fresh validation required after relevant changes) |
 | **GitHub** | Private repository (`fiiqbal1433-dotcom/NAMMA_NAGAR`) and version control |
 | **Meshy** | Optional fallback for complex organic assets (no credits spent without approval) |
 | **Claude Code / Higgsfield** | Skipped for now |
