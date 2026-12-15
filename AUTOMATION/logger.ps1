@@ -4,7 +4,7 @@ function New-StudioLog {
     param(
         [string]$WorkflowName = "studio"
     )
-    $logDir = "C:\NAMMA_NAGAR\AUTOMATION\logs"
+    $logDir = Join-Path $PSScriptRoot "logs"
     New-Item -ItemType Directory -Force -Path $logDir | Out-Null
     $stamp = Get-Date -Format "yyyyMMdd_HHmmss"
     $logPath = Join-Path $logDir "${WorkflowName}_${stamp}.log"
@@ -28,7 +28,7 @@ function Enter-StudioLock {
         [Parameter(Mandatory = $true)][string]$Scope,
         [string]$Owner = "Antigravity"
     )
-    $lockDir = "C:\NAMMA_NAGAR\AUTOMATION\locks"
+    $lockDir = Join-Path $PSScriptRoot "locks"
     New-Item -ItemType Directory -Force -Path $lockDir | Out-Null
     $safeScope = ($Scope -replace '[^a-zA-Z0-9_-]', '_')
     $lockFile = Join-Path $lockDir "$safeScope.lock"
