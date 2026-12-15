@@ -74,6 +74,17 @@ powershell -NoProfile -File .\AUTOMATION\verify_intel_release.ps1 -PythonExe "$e
 
 The script checks the real CPU, dependencies, current source commit and tracked text files; runs a fresh OpenVINO CPU benchmark; and stores its report under the local validation directory. Optional parameters `-InstalledExe`, `-GodotExe` with `-ImportProject`, and `-PackageZip` enable existing-installation testing, source import and outer ZIP inspection. No export or rebuild is performed. Binary and nested archive contents and rendered gameplay require separate checks. A difference between the installed AI script and current source is reported, not silently treated as a passing source-to-package comparison.
 
+## Synchronize and rebuild on Intel Windows
+
+To synchronize the existing `main` checkout and create a new installer from that exact source revision, run the following on the Intel development PC:
+
+```powershell
+git pull --ff-only origin main
+powershell -NoProfile -ExecutionPolicy Bypass -File .\AUTOMATION\sync_and_rebuild_intel.ps1
+```
+
+The workflow stops on uncommitted or divergent local work rather than overwriting it. It uses the existing portable runtime, exports the current Chapter 1 project, checks the graphics preset logic, runs a fresh OpenVINO CPU benchmark and a headless chapter/retry test, creates a new ZIP and installer, and verifies the embedded payload and source commit. It stages outputs in a new timestamped folder under `C:\NAMMA_FINAL_INTEL`; the previous installer and installed game are not replaced. The setup wizard remains compatible with Windows x64 on Intel or AMD processors; the development/export checks require Intel. Installation on a clean PC, rendered performance, and release uploads require separate verification. The workflow itself has not yet been executed on the physical Intel laptop.
+
 ## Asset and dependency notices
 
 Preserve original asset attribution and third-party licenses. Confirm permission to redistribute all assets and dependency files before publishing.
