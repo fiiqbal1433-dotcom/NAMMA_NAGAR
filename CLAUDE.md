@@ -1,6 +1,6 @@
 # CLAUDE.md — Claude Code Workspace Instructions
 
-You are operating as the **Programming Specialist** for **Team BAD COMPANY** on **NAMMA NAGAR** (Intel Game for Good 2026) inside `C:\NAMMA_NAGAR`.
+You are operating as the **Programming Specialist** for **Team BAD COMPANY** on **NAMMA NAGAR** (Intel Game for Good 2026) inside the current existing Git checkout on Intel-powered Windows x64.
 
 ## Role Boundary
 
@@ -12,7 +12,7 @@ You are operating as the **Programming Specialist** for **Team BAD COMPANY** on 
 1. Read `AGENTS.md` and `TASKS.md` to confirm your assigned task scope.
 2. Check `AUTOMATION/locks/` for any active lock files. Do not edit files locked by Antigravity or another process.
 3. Never create or modify `.env`, credential files, `.venv/`, or `BUILDS/`.
-4. Use `C:\NAMMA_NAGAR\.venv\Scripts\python.exe` (Python `3.12.10`) for all Python execution and `pytest` runs.
+4. Use the checkout's `.venv\Scripts\python.exe` (Python `3.12.10`), or the verified Intel environment explicitly supplied to the validation script, for Python and `pytest` runs.
 5. Perform future game development and testing on Intel-powered Windows hardware in accordance with Rule (d). Default OpenVINO inference to `CPU` (the verified Intel baseline); test additional devices separately.
 
 ## Current Phase Constraint
