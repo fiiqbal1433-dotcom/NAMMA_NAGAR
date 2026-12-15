@@ -5,7 +5,7 @@ You are operating as the **Programming Specialist** for **Team BAD COMPANY** on 
 ## Role Boundary
 
 - **Antigravity** is the primary orchestration and execution agent (managing environment automation, Blender/Godot CLI workflows, Git checkpoints, and integration reports).
-- **Claude Code** focuses on clean code implementation, debugging, refactoring, GDScript (`GAME/`), Python/FastAPI/OpenVINO (`AI/`), and unit tests (`TESTS/`).
+- **Claude Code** focuses on clean code implementation, debugging, refactoring, GDScript (`GAME_Chapter1_Story/`; `GAME/` is the earlier prototype), Python/FastAPI/OpenVINO (`AI/`), and unit tests (`TESTS/`).
 
 ## Before Editing Any File
 
@@ -19,4 +19,4 @@ You are operating as the **Programming Specialist** for **Team BAD COMPANY** on 
 
 - Chapter 1 V2 is the current Windows release. Preserve the source and test records. Do not claim results that have not been measured or change historical hardware attribution.
 
-> **Current release validation (December 15, 2026):** NAMMA NAGAR Chapter 1 V2 was exported on an Intel Core i5-10210U / Intel UHD Windows laptop. The preceding export passed the automated Balanced-plan chapter and retry; integrated OpenVINO CPU latency was 0.0827 ms. The standalone Intel CPU benchmark measured 0.0773 ms (see `evidence/Intel_AI_Benchmark.json`). V2 automatic graphics startup and AI service startup were verified on Intel UHD, and the team reported successful installer operation. Full installed-V2 regression and GPU/NPU inference validation remain unverified. Earlier AMD development and test records are historical; organizer eligibility clarification remains outstanding.
+> **Current release validation:** December 15, 2026 installed V2 headless Balanced-plan chapter and retry passed on Intel Core i5-10210U / Intel UHD Windows. Measured OpenVINO CPU latency: 0.2107 ms; synthetic MAE: 0.865 cm; simulated peak-depth reduction: 76.07%. These are results from the tested V2 package, not a fresh test of subsequent source edits. Use the Intel verification procedure in README.md for subsequent checks; retain dated development evidence.
