@@ -6,7 +6,14 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-. "C:\NAMMA_NAGAR\AUTOMATION\logger.ps1"
+. (Join-Path $PSScriptRoot "logger.ps1")
+$cpus = @(Get-CimInstance Win32_Processor)
+if (-not $cpus.Count -or @($cpus | Where-Object Manufacturer -ne 'GenuineIntel').Count -gt 0 -or -not [Environment]::Is64BitOperatingSystem) {
+    throw 'Current release exports require Intel-powered Windows x64.'
+}
+if ((Split-Path -Leaf $ProjectDir.TrimEnd('\','/')) -eq 'GAME_Chapter1_Story' -and -not $PSBoundParameters.ContainsKey('PresetName')) {
+    $PresetName = 'NAMMA Windows'
+}
 if (-not $LogPath) { $LogPath = New-StudioLog -WorkflowName "godot_build" }
 
 $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User")
