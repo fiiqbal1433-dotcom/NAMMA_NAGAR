@@ -15,9 +15,9 @@ Requires Windows 10/11 x64, a compatible Vulkan GPU and current graphics drivers
 
 The automatic graphics launcher selects a preset using a GPU heuristic; the game remembers settings. The automatic reset, High and Performance launchers allow overrides. Forward+ compatibility and smooth performance depend on the actual GPU and drivers. The release is not a native browser, mobile, macOS or Linux build.
 
-## Source setup (Windows x64)
+## Source setup (Intel-powered Windows x64)
 
-Install Python 3.12.10, Godot 4.7.2 (editor executable), and Git LFS. Run `git lfs install` and `git lfs pull` in the cloned repository to retrieve the 3D models. In the repository root, run these PowerShell commands:
+Current development and competition validation target Intel-powered Windows x64. Install Python 3.12.10, Godot 4.7.2 (editor executable), and Git LFS. Run `git lfs install` and `git lfs pull` in the cloned repository to retrieve the 3D models. In the repository root, run these PowerShell commands:
 
 ```powershell
 py -3.12 -m venv .venv
@@ -61,6 +61,18 @@ On December 15, 2026, the installed Windows V2 executable was tested on an Intel
 | Chapter and retry | PASS; exit code 0 |
 
 
+
+The measurements above describe the previously tested installed V2 executable, not a fresh run of later source revisions. The test was headless, and synthetic MAE and simulated flood reduction are not real-world forecasts. Other GPU/NPU devices and rendered performance are not verified. Historical development evidence is retained in the dated reports; final Intel testing does not itself establish compliance with the competition's development-platform rule.
+
+## Verify on Intel without rebuilding
+
+From the current checkout, use PowerShell with the existing Python environment:
+
+```powershell
+powershell -NoProfile -File .\AUTOMATION\verify_intel_release.ps1 -PythonExe "$env:LOCALAPPDATA\NAMMA_NAGAR\venv\Scripts\python.exe"
+```
+
+The script checks the real CPU, dependencies, current source commit and tracked text files; runs a fresh OpenVINO CPU benchmark; and stores its report under the local validation directory. Optional parameters `-InstalledExe`, `-GodotExe` with `-ImportProject`, and `-PackageZip` enable existing-installation testing, source import and outer ZIP inspection. No export or rebuild is performed. Binary and nested archive contents and rendered gameplay require separate checks. A difference between the installed AI script and current source is reported, not silently treated as a passing source-to-package comparison.
 
 ## Asset and dependency notices
 
