@@ -63,16 +63,21 @@ func init(s):
 	process_mode=Node.PROCESS_MODE_ALWAYS
 	current=profile(2)
 	var config:=ConfigFile.new()
-	if not isolated and config.load(PATH)==OK:
-		var check=config.get_value("graphics","options",{})
-		var valid:bool=check is Dictionary
-		for key in OPTIONS:
-			if not valid or not check.has(key) or not check[key] is int or check[key]<0 or check[key]>=OPTIONS[key].size():
-				valid=false
-				break
-		if valid:current=check
-		if not valid or config.get_value("graphics","pending",false) or "--auto-graphics" in OS.get_cmdline_user_args():
-			current=profile(0 if config.get_value("graphics","pending",false) or isolated else _auto_gpu_preset())
+	if not isolated:
+		var valid:=false
+		var pending:=false
+		if config.load(PATH)==OK:
+			var check=config.get_value("graphics","options",{})
+			valid=check is Dictionary
+			for key in OPTIONS:
+				if not valid or not check.has(key) or not check[key] is int or check[key]<0 or check[key]>=OPTIONS[key].size():
+					valid=false
+					break
+			if valid:current=check
+			pending=config.get_value("graphics","pending",false)==true
+		# A clean install must also detect the adapter, not start at High.
+		if pending or not valid or "--auto-graphics" in OS.get_cmdline_user_args():
+			current=profile(0 if pending else _auto_gpu_preset())
 			current["Window size"]=2 if current.Preset == 2 else 1
 			current.Display=0
 	if not isolated and "--street-high" in OS.get_cmdline_user_args() and "--safe-graphics" not in OS.get_cmdline_user_args():
@@ -293,23 +298,24 @@ func _input(e:InputEvent):
 			get_viewport().set_input_as_handled()
 
 
-func _auto_gpu_preset() -> int:
-	var gpu := RenderingServer.get_video_adapter_name().to_lower()
-	var kind := RenderingServer.get_video_adapter_type()
-	var selected: int = 0
-
+# Intel-oriented initial quality tiers; user overrides remain available.
+# Use adapter capabilities as a generic fallback rather than vendor-specific tuning.
+static func preset_for_adapter(gpu_name:String,kind:int) -> int:
+	var gpu:=gpu_name.to_lower().replace("(r)","").replace("(tm)","")
 	if kind == RenderingDevice.DEVICE_TYPE_DISCRETE_GPU:
-		selected = 2
-	elif "arc 140" in gpu:
-		selected = 2
-	elif "arc" in gpu or "iris xe" in gpu:
-		selected = 1
-	elif "radeon 780m" in gpu or "radeon 890m" in gpu:
-		selected = 2
-	elif "uhd" in gpu or "hd graphics" in gpu:
-		selected = 0
-	elif kind == RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU:
-		selected = 1
+		return 2
+	if "uhd" in gpu or "hd graphics" in gpu:
+		return 0
+	if "arc" in gpu and "140" in gpu:
+		return 2
+	if "arc" in gpu or ("iris" in gpu and "xe" in gpu):
+		return 1
+	if kind == RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU:
+		return 1
+	return 0
 
-	print("AUTO_GRAPHICS GPU=", gpu, " preset=", selected)
+func _auto_gpu_preset() -> int:
+	var gpu:=RenderingServer.get_video_adapter_name()
+	var selected:=preset_for_adapter(gpu,RenderingServer.get_video_adapter_type())
+	print("AUTO_GRAPHICS GPU=",gpu," preset=",selected)
 	return selected
