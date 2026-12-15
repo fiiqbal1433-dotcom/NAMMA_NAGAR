@@ -1,7 +1,11 @@
 # Intel-Powered Windows PC Deployment Guide (OpenVINO + Godot)
 
-> **Current validation status:** The installed V2 Windows game passed its automated chapter and retry tests on Intel Core i5-10210U on December 15, 2026. Historical tests are separately identified below.
+> **Current validation status:** The installed V2 Windows game passed its automated chapter and retry tests on Intel Core i5-10210U on December 15, 2026. See the [current release results](../README.md) and dated historical reports for their respective validation scope.
 
+
+## Current source and distribution validation
+
+The target is Intel-powered Windows x64, with OpenVINO CPU as the verified inference baseline. On the current checkout, use the [no-rebuild verification procedure](../README.md#verify-on-intel-without-rebuilding) before distributing the project. The script records live hardware, the source revision, fresh measurements and optional installed-package checks. Earlier measurements must not be relabeled as new results; archive inspection does not establish development-platform eligibility.
 
 ## Play the Windows release
 
