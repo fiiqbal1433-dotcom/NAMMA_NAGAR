@@ -8,6 +8,7 @@
 - [x] Standalone installer created; operation reported by team
 - [x] Source and LFS assets pushed to GitHub
 - [x] Installed V2 automated headless Balanced-plan chapter and retry (exit code 0)
+- [ ] Run current-source Intel verification using `AUTOMATION/verify_intel_release.ps1`; confirm fresh evidence and source/package consistency
 - [ ] Additional installed-build plan coverage and rendered gameplay checks
 - [ ] Gameplay demonstration video
 - [ ] Upload installer and submission ZIP to v2.0.0 release; confirm judge download access
